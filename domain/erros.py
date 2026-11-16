@@ -10,3 +10,10 @@ class ErroNaoEncontrado(ErroDeDominio):
 
     Os dois casos são indistinguíveis de propósito (privacidade).
     """
+
+
+class DadoCurricularInvalido(ErroDeDominio):
+    """Disciplina, código curricular, período ou grade que viola um invariante.
+
+    A mensagem diz, em português, o que foi recebido e o que se espera.
+    """

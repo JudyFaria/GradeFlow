@@ -23,11 +23,6 @@ def test_lista_as_migracoes_em_ordem_de_nome(tmp_path):
         "0001_a.sql", "0002_b.sql"]
 
 
-def test_pasta_de_migracoes_do_projeto_nao_cria_tabela_de_negocio():
-    for arquivo in migrar.listar_migracoes(migrar.PASTA_MIGRACOES):
-        assert "create table" not in arquivo.read_text().lower()
-
-
 class ConexaoSimulada:
     """Registra o que o executor faz, sem banco."""
 

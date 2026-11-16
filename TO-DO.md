@@ -13,6 +13,7 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
 
 - **Stack:** FastAPI + PostgreSQL, com as camadas da `spec/constitution.md`: `domain/` ← `use_cases/` ← `infra/` e `app/`. As camadas sugeridas no §9.1 do documento ponte (`application/`, `infrastructure/`, `interfaces/`) **não** valem.
 - **Limite de créditos:** no máximo 30 por período. Bloqueia só quando o total **passa** de 30 (`> 30`, como no protótipo, §5.7).
+- **Limites de eletivas:** contam no máximo 8 créditos de eletiva livre e 16 de eletiva de orientação (o SRS diz 12 para a livre em RN-15 e RF-26). Só existem esses dois tipos de eletiva; o tipo é do grupo (código eletivo da grade), e a disciplina adicionada pelo aluno pode ter marca própria de orientação, aprovada pelo coordenador.
 - **Horários:** são duas funcionalidades diferentes, e as duas entram:
   - **Micro-horário** (SRS 4.4): grade semanal das turmas ofertadas pela coordenação, usada para escolher turmas antes da matrícula.
   - **Agenda** (protótipo, §6.2): mostra o horário, a aula e a sala das disciplinas em que o aluno **está matriculado**.
@@ -56,11 +57,15 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
 - [x] Rodar as migrações de schema e o seed no Neon fora do ciclo de requisição (o sistema de arquivos da Vercel é somente leitura).
 - [x] Configurar as variáveis de ambiente de produção (`DATABASE_URL` e o segredo de sessão/token) só no painel da Vercel, nunca no repositório.
 
+### 1.2 Banco de teste
+
+- [ ] Subir um PostgreSQL descartável só de teste (Docker Compose) e rodar contra ele os testes de banco, com isolamento entre testes e teste de ponta a ponta do comando de migração (spec 006) **[N]**.
+
 ## 2. Catálogo de disciplinas e carga de dados (§3)
 
 ### 2.1 Modelo
-- [ ] `Disciplina`: código `^[A-Z]{3}\d{4}$`, nome, créditos anuláveis, grupos de pré-requisito, co-requisitos, opções de slot **[P]**.
-- [ ] Reconciliar as tabelas do §10 com o modelo relacional do SRS (Apêndice B): `DISCIPLINA`, `PERIODO`/`CODIGO`, `CONJUNTO_OPTATIVAS` e `OPTATIVA_DISCIPLINA` (slots e opções), `CONJUNTO_ELETIVAS` e `ELETIVA_DISCIPLINA`.
+- [x] `Disciplina`: código `^[A-Z]{3}\d{4}$`, nome, créditos anuláveis, grupos de pré-requisito, co-requisitos, opções de slot **[P]**.
+- [x] Reconciliar as tabelas do §10 com o modelo relacional do SRS (Apêndice B): `DISCIPLINA`, `PERIODO`/`CODIGO`, `CONJUNTO_OPTATIVAS` e `OPTATIVA_DISCIPLINA` (slots e opções), `CONJUNTO_ELETIVAS` e `ELETIVA_DISCIPLINA`.
 
 ### 2.2 Tabela nova de pré-requisitos (seguindo o protótipo)
 - [ ] `GRUPO_PREREQUISITO(id PK, id_disciplina FK, ordem)`: cada grupo é uma alternativa (OU) **[N]**.
@@ -102,7 +107,7 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
 - [ ] **Slots de optativa** (§5.5) **[P]**: `resolver_codigo_efetivo`, `aplicar_escolha` (o card mantém o código do slot e usa nome, requisitos e créditos da opção), escolher, trocar e desfazer.
   - [ ] Limpar a escolha de grupo ao desfazer a optativa (§7.6) **[C]**.
   - [ ] Recusar a escolha se o período passar de 30 créditos ou violar requisitos (§7.8) **[C]**.
-- [ ] **Eletivas** (RF-25, RF-26, RN-15) **[N]**: buscar disciplinas de qualquer curso até completar os créditos do código; contar no máximo 12 créditos de eletiva livre e 16 de eletiva de orientação.
+- [ ] **Eletivas** (RF-25, RF-26, RN-15) **[N]**: buscar disciplinas de qualquer curso até completar os créditos do código; contar no máximo 8 créditos de eletiva livre e 16 de eletiva de orientação (seção 0.1).
 - [ ] **Dependências derivadas** (§5.6) **[P]**, calculadas sob demanda sem cache defasado (§7.10) **[C]**; co-requisitos simétricos e resolvidos para o slot (§7.9) **[C]**.
 - [ ] **Bloqueio de movimento** (`motivo_bloqueio`, §5.7) **[P]**:
   - [ ] Pré-requisito em semestre estritamente anterior; concluído ou sem posição não bloqueia.
