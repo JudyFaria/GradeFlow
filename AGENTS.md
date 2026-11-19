@@ -102,3 +102,16 @@ Vercel, com deploy automático a cada push na `main`. Banco PostgreSQL no Neon (
 - Nunca faça commit nem push sem eu pedir. Push na `main` faz deploy em produção.
 - Não adicione framework de frontend, build de frontend, outro linter ou formatador, nem dependências sem eu pedir.
 - Pedido ambíguo: pergunte antes de implementar.
+
+## Agent skills
+
+### Issue tracker
+Specs e tickets em markdown local, em `spec/features/NNN-slug/`. Veja `docs/agents/issue-tracker.md`.
+
+### Domain docs
+Single-context: `GLOSSARY.md` na raiz e `docs/adr/`. Veja `docs/agents/domain.md`.
+
+### Ajustes às skills
+- `/implement` NÃO faz commit: ao terminar, pare e me peça.
+- Onde uma skill mandar rodar "typecheck", rode `pytest` e `flake8`.
+- A regra de pronto continua a de "Regras de trabalho" deste arquivo.

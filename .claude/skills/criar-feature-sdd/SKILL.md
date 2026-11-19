@@ -1,6 +1,7 @@
 ---
 name: criar-feature-sdd
 description: "Use when the user asks to start a new feature, create SDD artifacts, or turn a product request into a specification, technical plan, and implementation tasks for this project. Também quando pedir em português: nova feature, criar spec, especificar uma funcionalidade, escrever spec/plano/tarefas de um item do TO-DO."
+disable-model-invocation: true
 ---
 
 # Criar Feature com SDD
