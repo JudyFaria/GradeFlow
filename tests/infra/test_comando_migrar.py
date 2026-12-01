@@ -23,9 +23,11 @@ TABELAS_DA_SPEC_006_02 = {
 TABELAS_DA_SPEC_006_03 = {"status", "turma", "turma_horario"}
 TABELAS_DA_SPEC_006_04 = {
     "aluno", "aluno_curso", "aluno_turma", "falta_cursar"}
+TABELAS_DA_SPEC_006_05 = {
+    "planejamento", "planejamento_disciplina", "planejamento_coluna_extra"}
 TABELAS_ESPERADAS = (
     TABELAS_DA_SPEC_005 | TABELAS_DA_SPEC_006_02 | TABELAS_DA_SPEC_006_03
-    | TABELAS_DA_SPEC_006_04
+    | TABELAS_DA_SPEC_006_04 | TABELAS_DA_SPEC_006_05
     | {"migracoes_aplicadas"})
 
 
