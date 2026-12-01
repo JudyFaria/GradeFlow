@@ -1,18 +1,14 @@
 """Migração da estrutura curricular e de DISCIPLINA (spec 005, CA20 a CA22).
 
-Sem banco, confere só o conteúdo dos arquivos; com TEST_DATABASE_URL, aplica
-as migrações num PostgreSQL real e testa as restrições.
+Sem banco, confere só o conteúdo dos arquivos; com TEST_DATABASE_URL, usa o
+fixture `banco` (schema temporário migrado) e testa as restrições.
 """
-import os
 import re
 
 import pytest
 
 from infra import migrar
-
-URL_DE_TESTE = os.environ.get("TEST_DATABASE_URL")
-precisa_de_banco = pytest.mark.skipif(
-    not URL_DE_TESTE, reason="TEST_DATABASE_URL não definida")
+from tests.banco_de_teste import precisa_de_banco
 
 TABELAS_ESPERADAS = {
     "curso", "grade_curricular", "periodo", "disciplina", "codigo",
@@ -33,23 +29,6 @@ def test_migracoes_criam_exatamente_as_tabelas_da_spec_005():
     criadas = _tabelas_criadas_pelas_migracoes()
 
     assert sorted(criadas) == sorted(TABELAS_ESPERADAS)
-
-
-@pytest.fixture
-def banco():
-    import psycopg
-    with psycopg.connect(URL_DE_TESTE) as conexao:
-        _limpar(conexao)
-        migrar.aplicar_pendentes(conexao)
-        yield conexao
-        conexao.rollback()
-        _limpar(conexao)
-
-
-def _limpar(conexao):
-    for tabela in TABELAS_ESPERADAS | {"migracoes_aplicadas"}:
-        conexao.execute(f"drop table if exists {tabela} cascade")
-    conexao.commit()
 
 
 def _tabelas_existentes(conexao):

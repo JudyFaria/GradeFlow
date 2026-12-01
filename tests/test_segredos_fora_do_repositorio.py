@@ -8,8 +8,9 @@ import pytest
 RAIZ = Path(__file__).resolve().parents[1]
 
 URL_COM_SENHA = re.compile(r"postgres(?:ql)?://[^\s:/@]+:([^\s@]+)@")
-# Senhas de mentira usadas só em testes ("abc123" já consta no histórico).
-SENHAS_FICTICIAS = frozenset({"senha-secreta", "abc123"})
+# Senhas de mentira usadas só em testes ("abc123" já consta no histórico;
+# "teste" é a do PostgreSQL descartável do docker-compose.yml).
+SENHAS_FICTICIAS = frozenset({"senha-secreta", "abc123", "teste"})
 
 
 def credenciais_em(texto: str) -> list[str]:
