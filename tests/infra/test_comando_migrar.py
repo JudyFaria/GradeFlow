@@ -21,8 +21,11 @@ TABELAS_DA_SPEC_006_02 = {
     "grupo_prerequisito", "grupo_prerequisito_item",
     "disciplina_corequisito"}
 TABELAS_DA_SPEC_006_03 = {"status", "turma", "turma_horario"}
+TABELAS_DA_SPEC_006_04 = {
+    "aluno", "aluno_curso", "aluno_turma", "falta_cursar"}
 TABELAS_ESPERADAS = (
     TABELAS_DA_SPEC_005 | TABELAS_DA_SPEC_006_02 | TABELAS_DA_SPEC_006_03
+    | TABELAS_DA_SPEC_006_04
     | {"migracoes_aplicadas"})
 
 
