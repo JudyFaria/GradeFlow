@@ -1,168 +1,159 @@
-import requests
+"""Coleta do catálogo: nome, ementa, requisitos, grupo e créditos.
+
+Uso: python -m scrapers.info_disciplina [--curso <curso>]
+
+Lê a lista de códigos (ou só a grade do curso, com --curso), soma a fila de
+pedidos do protótipo se existir, enfileira as opções dos grupos de
+disciplinas e grava o catálogo único em dados/.
+"""
+import argparse
+import re
+import time
+
 from bs4 import BeautifulSoup
 
-import json
-import time
-import re
+from scrapers import dados, rede
+from scrapers.erros import ErroDeColeta
 
-from pathlib import Path
+PAUSA_ENTRE_REQUISICOES = 2
 
-def get_subject_data(code):
 
-    '''
-        Acessa a página da ementa de matéria e extrai as informações.
-    '''
+def buscar_html_da_disciplina(codigo):
+    url = f"https://www.puc-rio.br/ferramentas/ementas/ementa.aspx?cd={codigo}"
+    return rede.baixar(
+        url, f"a ementa de {codigo}", "Tente de novo mais tarde.")
 
-    url = f"https://www.puc-rio.br/ferramentas/ementas/ementa.aspx?cd={code}"
 
-    # cabeçalho (User-Agent) para simular um navegador real 
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+def _texto(elemento):
+    return " ".join(elemento.get_text(separator=" ").split())
+
+
+def _pre_requisitos(soup):
+    grupos = []
+    fieldset = soup.find('fieldset', id="prerequisito")
+    if not fieldset:
+        return grupos
+    # Cada <span class="links"> é uma alternativa "OU"; links são itens "E".
+    for bloco in fieldset.find_all('span', class_='links'):
+        links = bloco.find_all('a')
+        if links:
+            itens = [link.text.strip() for link in links]
+        else:
+            texto = bloco.text.strip()
+            itens = [texto] if texto else []
+        if itens:
+            grupos.append(itens)
+    return grupos
+
+
+def _grupo_de_disciplinas(soup):
+    cabecalho = soup.find(
+        lambda tag: tag.name in ('legend', 'h2', 'h3', 'b', 'strong')
+        and 'grupo de disciplinas' in tag.get_text(strip=True).lower())
+    if not cabecalho:
+        return []
+    container = cabecalho.find_parent('fieldset') or cabecalho.find_parent()
+    opcoes = []
+    for link in container.find_all('a'):
+        codigo = link.get_text(strip=True)
+        if not codigo:
+            continue
+        nome = link.find_next(string=True)
+        opcoes.append({'codigo': codigo.upper(),
+                       'nome': nome.strip() if nome else ''})
+    return opcoes
+
+
+def extrair_disciplina(html):
+    """HTML da ementa -> registro da disciplina (função pura)."""
+    soup = BeautifulSoup(html, 'html.parser')
+    titulo = soup.find('span', id='hTitulo')
+    if not titulo or not titulo.text.strip():
+        raise ErroDeColeta(
+            "A página da ementa está fora do formato esperado: "
+            "não encontrei o nome da disciplina.")
+
+    ementa = soup.find('span', id='pEmenta')
+    fieldset_coreq = soup.find('fieldset', id="corequisito")
+    correspondencia = re.search(r'(\d+)\s*cr[ée]dito', soup.get_text())
+    return {
+        "nome": titulo.text.strip(),
+        "ementa": _texto(ementa) if ementa else None,
+        "pre_requisitos": _pre_requisitos(soup),
+        "co_requisitos": [link.text.strip() for link in
+                          fieldset_coreq.find_all('a')]
+        if fieldset_coreq else [],
+        "grupo_disciplinas": _grupo_de_disciplinas(soup),
+        "creditos": int(correspondencia.group(1)) if correspondencia else None,
     }
 
+
+def codigos_a_coletar(diretorio, curso=None):
+    if curso:
+        grade = dados.ler_json(dados.caminho_da_grade(curso, diretorio))
+        if grade is None:
+            raise ErroDeColeta(
+                f"A grade de '{curso}' ainda não foi coletada: rode antes "
+                f"'python -m scrapers.grade_curso {curso}'.")
+        codigos = list(grade["periodos"])
+    else:
+        codigos = list(dados.ler_json(
+            dados.caminho_dos_codigos(diretorio), padrao=[]))
+    for codigo in dados.ler_fila_de_pedidos(diretorio):
+        if codigo not in codigos:
+            codigos.append(codigo)
+    return codigos
+
+
+def coletar_catalogo(diretorio=dados.DIRETORIO_DADOS, curso=None,
+                     buscar=None, pausa=PAUSA_ENTRE_REQUISICOES,
+                     avisar=print):
+    """Coleta as disciplinas e mescla no catálogo existente.
+
+    Uma falha de rede ou de formato interrompe a coleta sem gravar nada:
+    o catálogo anterior continua como estava.
+    """
+    buscar = buscar or buscar_html_da_disciplina
+    pendentes = codigos_a_coletar(diretorio, curso)
+    processados = set()
+    coletados = {}
+    while pendentes:
+        codigo = pendentes.pop(0)
+        if codigo in processados:
+            continue
+        processados.add(codigo)
+        avisar(f"Buscando: {codigo}")
+        registro = extrair_disciplina(buscar(codigo))
+        coletados[codigo] = registro
+        for opcao in registro["grupo_disciplinas"]:
+            codigo_opcao = opcao["codigo"].strip().upper()
+            if codigo_opcao and codigo_opcao not in processados:
+                pendentes.append(codigo_opcao)
+        if pendentes and pausa:
+            time.sleep(pausa)
+
+    caminho = dados.caminho_do_catalogo(diretorio)
+    catalogo = dados.ler_json(caminho, padrao={})
+    catalogo.update(coletados)
+    dados.gravar_json(caminho, dict(sorted(catalogo.items())))
+    return coletados
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Coleta o catálogo de disciplinas e grava em dados/.")
+    parser.add_argument(
+        "--curso", help="Coleta só as disciplinas da grade deste curso "
+                        "(além da fila de pedidos e das opções de grupos).")
+    args = parser.parse_args(argv)
     try:
-        response = requests.get(url, headers=headers)
-        response.raise_for_status()  # verifica se a requisição foi bem-sucedida
+        coletados = coletar_catalogo(curso=args.curso)
+    except ErroDeColeta as erro:
+        print(f"Erro: {erro} Nada foi alterado em '{dados.NOME_CATALOGO}'.")
+        return 1
+    print(f"Coleta concluída: {len(coletados)} disciplina(s) atualizada(s).")
+    return 0
 
-        soup = BeautifulSoup(response.content, 'html.parser')
-
-        # Captura o nome da disciplina
-        nome_elemento = soup.find('span', id='hTitulo')
-        nome = nome_elemento.text.strip() if nome_elemento else "Nome não encontrado"
-
-        # Captura a ementa (descrição do conteúdo da disciplina)
-        ementa_elemento = soup.find('span', id='pEmenta')
-        ementa = ementa_elemento.get_text(separator=' ', strip=True) if ementa_elemento else None
-
-        # Captura os pré-requisitos
-        pre_requisitos = []
-        fieldset_prereq = soup.find('fieldset', id="prerequisito")
-        
-        if fieldset_prereq:
-            # O site da PUC agrupa cada condição "OU" dentro de um <span class="links">
-            blocos_ou = fieldset_prereq.find_all('span', class_='links')
-
-            for bloco in blocos_ou:
-                condicoes_e = []
-
-                # procura por links (materias normais) dentro do bloco
-                links = bloco.find_all('a')
-                
-                if links:
-                    # Extrai apenas o texto do link (ex: "MAT1250")
-                    condicoes_e = [link.text.strip() for link in links]
-                
-                else:
-                    # extrai o texto bruto do bloco, que pode conter condições "OU" sem links
-                    texto_condicao = bloco.text.strip()
-                    if texto_condicao:
-                        condicoes_e.append(texto_condicao)  
-
-                if condicoes_e:
-                    pre_requisitos.append(condicoes_e)
-                    
-        # Captura os Co-requisitos
-        co_requisitos = []
-        fieldset_coreq = soup.find('fieldset', id="corequisito")
-        if fieldset_coreq:
-            links_coreq = fieldset_coreq.find_all('a')
-            co_requisitos = [link.text.strip() for link in links_coreq]
-
-        # "Grupo de Disciplinas" -- aparece em optativas/eletivas/extensão
-        # no lugar de pré-requisito: é uma lista de matérias concretas que
-        # valem como opção pra essa "vaga".
-        grupo_disciplinas = []
-        cabecalho_grupo = soup.find(
-            lambda tag: tag.name in ('legend', 'h2', 'h3', 'b', 'strong')
-            and 'grupo de disciplinas' in tag.get_text(strip=True).lower()
-        )
-        if cabecalho_grupo:
-            container = cabecalho_grupo.find_parent('fieldset') or cabecalho_grupo.find_parent()
-            if container:
-                for link in container.find_all('a'):
-                    codigo_opcao = link.get_text(strip=True)
-                    if not codigo_opcao:
-                        continue
-                    nome_opcao = link.find_next(string=True)
-                    nome_opcao = nome_opcao.strip() if nome_opcao else ''
-                    grupo_disciplinas.append({'codigo': codigo_opcao, 'nome': nome_opcao})
-
-        # Créditos: aparece como "N créditos" logo abaixo do título
-        creditos = None
-        match_creditos = re.search(r'(\d+)\s*cr[ée]dito', soup.get_text())
-        if match_creditos:
-            creditos = int(match_creditos.group(1)) 
-            
-        return{
-            "nome": nome,
-            "ementa": ementa,
-            "pre_requisitos": pre_requisitos,
-            "co_requisitos": co_requisitos,
-            "grupo_disciplinas": grupo_disciplinas,
-            "creditos": creditos,
-        }
-    
-    except requests.exceptions.RequestException as e:
-        print(f"Erro ao acessar a página da disciplina {code}: {e}")
-        return None
-    
-
-
-
-def main():
-    
-    print("Iniciando scraper de pré-requisitos...")
-
-    caminho_lista = Path("assets/lista_materias.json")
-    caminho_saida = Path("assets/dados_materias.json")
-
-    # carrega a lista gerada
-    try:
-        with open(caminho_lista, "r", encoding="utf-8") as file:
-            materias_cc = json.load(file)
-    except FileNotFoundError:
-        print(f"Arquivo {caminho_lista} não encontrado.")
-        return
-
-    codigos_pendentes = list(materias_cc)
-    codigos_processados = set()
-
-    # soma os códigos pedidos por alunos (via exportar_pedidos.py)
-    caminho_fila = Path("assets/fila_scraping.json")
-    if caminho_fila.exists():
-        with open(caminho_fila, "r", encoding="utf-8") as file:
-            fila_pedidos = json.load(file)
-        for codigo in fila_pedidos:
-            if codigo not in codigos_pendentes:
-                codigos_pendentes.append(codigo)
-        print(f"{len(fila_pedidos)} código(s) da fila de pedidos incluído(s).")
-
-    # dicionário para armazenar os dados das matérias
-    dados_materias = {}
-
-    while codigos_pendentes:
-        code = codigos_pendentes.pop(0)
-        if code in codigos_processados:
-            continue  # já processado, pula para o próximo
-
-        codigos_processados.add(code)
-
-        print(f"Buscando: {code}")
-        dados = get_subject_data(code)
-
-        if dados:
-            dados_materias[code] = dados
-            for opcao in dados.get('grupo_disciplinas', []):
-                codigo_opcao = opcao['codigo'].strip().upper()
-                if codigo_opcao and codigo_opcao not in codigos_processados:
-                    codigos_pendentes.append(codigo_opcao)
-
-        time.sleep(2)
-    
-    with open(caminho_saida, 'w', encoding='utf-8') as f:
-        json.dump(dados_materias, f, ensure_ascii=False, indent=4)
-
-    print("\nScraping concluído. Dados salvos em 'dados_materias.json'.")
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

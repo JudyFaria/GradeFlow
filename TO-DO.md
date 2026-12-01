@@ -83,7 +83,7 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
   - [ ] Registrar os 64 códigos de pré-requisito que não existem no catálogo.
   - [ ] Manter os nomes como vierem, sem normalizar caixa ou acento.
   - [ ] Aceitar `creditos = null` (contam como 0).
-- Scrapers `grade_cc.py` e `pre_requisitos.py` (§3.4): fora do escopo por enquanto; a carga usa só os JSONs acima.
+- [x] Coleta (§3.4) como job offline (`python -m scrapers.grade_curso <curso>` e `python -m scrapers.info_disciplina`), com saída versionada em `dados/` e vigência do currículo registrada (spec 006, ticket 06). A carga lê `dados/`.
 - [ ] Suportar mais de um curso e versões de currículo, carregando a grade mais atual no cadastro (RN-01, RN-02) **[N]**.
 
 ## 3. Domínio: objeto de valor `Semestre` (§4.1)
