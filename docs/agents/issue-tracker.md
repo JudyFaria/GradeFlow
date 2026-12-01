@@ -4,9 +4,9 @@ Specs e tickets deste repositório são arquivos markdown em `spec/features/`. N
 
 ## Convenções
 
-- Uma feature por pasta: `spec/features/NNN-slug/`, com NNN = próximo número livre (001 a 006 já existem).
+- Uma feature por pasta: `spec/features/NNN-slug/`, com NNN = próximo número livre (001 a 006 já existem; 006 é a primeira no fluxo atual).
 - A spec fica em `spec/features/NNN-slug/spec.md` e segue o modelo da skill `/to-spec`, não o
-  `spec/templates/spec-template.md` (esse fica só para as features 001 a 006). Escreva em português,
+  `spec/templates/spec-template.md` (esse fica só para as features 001 a 005). Escreva em português,
   com as seções traduzidas: Problema, Solução, Histórias de usuário, Decisões de implementação,
   Decisões de teste, Fora do escopo, Observações.
 - A spec cita os requisitos do SRS (RF-nn, RN-nn, RNF-nn) nas histórias e decisões a que se referem.
@@ -35,4 +35,4 @@ Leia o arquivo no caminho indicado. Normalmente eu passo o caminho ou o número.
 
 ## Specs antigas
 
-As features 001 a 006 usam `plan.md` e `tasks.md` no lugar de `issues/`. Não as converta.
+As features 001 a 005 usam `plan.md` e `tasks.md` no lugar de `issues/`. Não as converta.

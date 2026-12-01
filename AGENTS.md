@@ -69,6 +69,7 @@ As verificações (pré/co-requisitos, créditos, vagas, choque de horário, lim
 - `pip install -r requirements.txt`: instala as dependências.
 - `uvicorn app.main:app --reload`: roda a aplicação (front em `/`, API em `/saude` etc.).
 - `pytest`: roda os testes. Os que precisam de PostgreSQL só rodam com `TEST_DATABASE_URL` definida; sem ela são ignorados.
+- Banco de teste: `docker compose up -d --wait` sobe um PostgreSQL descartável (porta 5433, dados em memória); depois `export TEST_DATABASE_URL=postgresql://gradeflow:teste@localhost:5433/gradeflow_teste` e rode `pytest`. Cada teste usa um schema temporário (fixture `banco`). Se `TEST_DATABASE_URL` for igual a `DATABASE_URL`, os testes de banco recusam rodar. Para desligar: `docker compose down`.
 - `flake8`: verifica o estilo (PEP-8).
 - `DATABASE_URL=... python -m infra.migrar`: aplica as migrações pendentes (`infra/migracoes/*.sql`); idempotente, sempre por comando, nunca na subida da aplicação.
 - Migrar o banco de produção (Neon): no seu terminal, `DATABASE_URL='<connection string do painel do Neon>' python -m infra.migrar`. A URL nunca entra no repositório nem em conversas.

@@ -10,10 +10,10 @@ As specs também servem de contexto para o uso de IA no projeto, deixando regist
 spec/
 ├── README.md            # Este arquivo: como usar o SDD no projeto
 ├── constitution.md      # Princípios inegociáveis do projeto
-├── templates/           # Modelos do fluxo antigo (features 001 a 006)
+├── templates/           # Modelos do fluxo antigo (features 001 a 005)
 └── features/            # Uma pasta por feature
-    ├── 001-.../ a 006-.../   # fluxo antigo: spec.md, plan.md, tasks.md
-    └── 007-nome-da-feature/  # fluxo atual
+    ├── 001-.../ a 005-.../   # fluxo antigo: spec.md, plan.md, tasks.md
+    └── 006-nome-da-feature/  # fluxo atual
         ├── spec.md
         ├── dag.md            # dependências entre os tickets (Mermaid)
         └── issues/
@@ -21,7 +21,7 @@ spec/
             └── 02-slug.md
 ```
 
-## Fluxo de trabalho (a partir da feature 007)
+## Fluxo de trabalho (a partir da feature 006)
 
 Usa as skills do Matt Pocock em `.claude/skills/`. As convenções de pastas,
 status e tickets estão em `docs/agents/issue-tracker.md`.
@@ -38,7 +38,7 @@ status e tickets estão em `docs/agents/issue-tracker.md`.
    commit é feito só quando pedido.
 5. **Revisar**: `/code-review` contra o padrão do repositório e a spec.
 
-## Fluxo antigo (features 001 a 006)
+## Fluxo antigo (features 001 a 005)
 
 Spec, plano e tarefas em três arquivos, copiados de `templates/`
 (`spec-template.md`, `plan-template.md`, `tasks-template.md`). Não converta

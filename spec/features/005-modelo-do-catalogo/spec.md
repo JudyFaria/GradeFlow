@@ -47,9 +47,9 @@ Não há ator final (Aluno ou Coordenação) nem tela nesta feature. Os benefici
 
 > Transferido para a spec 006: CA20 a CA22 têm testes escritos (`tests/infra/test_migracao_estrutura_curricular.py`), mas só rodam com `TEST_DATABASE_URL`. A criação do banco de teste e a execução desses testes são da spec 006; esta spec foi encerrada sem eles, por decisão do usuário.
 
-- [ ] (spec 006) CA20: Dado banco vazio, quando se roda o comando de migração, então são criadas as tabelas `CURSO`, `GRADE_CURRICULAR`, `PERIODO`, `CODIGO`, `NORMAL`, `CONJUNTO_OPTATIVAS`, `OPTATIVA_DISCIPLINA`, `CONJUNTO_ELETIVAS`, `ELETIVA_DISCIPLINA` e `DISCIPLINA`, e só elas; rodar de novo não altera nada.
-- [ ] (spec 006) CA21 (exceção): Dado banco migrado, quando se tenta gravar disciplina com código fora do formato ou créditos negativos, período com limite de créditos diferente de 30 ou número < 1, código curricular com tipo fora de normal/optativo/eletivo, ou conjunto de eletivas com créditos mínimos ≤ 0 ou tipo de eletiva fora de livre/orientação, então o banco recusa a gravação.
-- [ ] (spec 006) CA22: Dado período gravado sem limite de créditos, quando é lido, então o limite é 30.
+- [x] (spec 006) CA20: Dado banco vazio, quando se roda o comando de migração, então são criadas as tabelas `CURSO`, `GRADE_CURRICULAR`, `PERIODO`, `CODIGO`, `NORMAL`, `CONJUNTO_OPTATIVAS`, `OPTATIVA_DISCIPLINA`, `CONJUNTO_ELETIVAS`, `ELETIVA_DISCIPLINA` e `DISCIPLINA`, e só elas; rodar de novo não altera nada.
+- [x] (spec 006) CA21 (exceção): Dado banco migrado, quando se tenta gravar disciplina com código fora do formato ou créditos negativos, período com limite de créditos diferente de 30 ou número < 1, código curricular com tipo fora de normal/optativo/eletivo, ou conjunto de eletivas com créditos mínimos ≤ 0 ou tipo de eletiva fora de livre/orientação, então o banco recusa a gravação.
+- [x] (spec 006) CA22: Dado período gravado sem limite de créditos, quando é lido, então o limite é 30.
 - [x] CA23: Dado o projeto, quando se roda `pytest` e `flake8`, então ambos passam sem erros, sem exigir banco (testes de banco só com `TEST_DATABASE_URL`).
 
 ## Regras de negócio
