@@ -20,8 +20,10 @@ TABELAS_DA_SPEC_005 = {
 TABELAS_DA_SPEC_006_02 = {
     "grupo_prerequisito", "grupo_prerequisito_item",
     "disciplina_corequisito"}
+TABELAS_DA_SPEC_006_03 = {"status", "turma", "turma_horario"}
 TABELAS_ESPERADAS = (
-    TABELAS_DA_SPEC_005 | TABELAS_DA_SPEC_006_02 | {"migracoes_aplicadas"})
+    TABELAS_DA_SPEC_005 | TABELAS_DA_SPEC_006_02 | TABELAS_DA_SPEC_006_03
+    | {"migracoes_aplicadas"})
 
 
 def _rodar(url: str) -> subprocess.CompletedProcess:

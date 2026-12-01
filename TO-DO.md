@@ -17,6 +17,7 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
 - **Horários:** são duas funcionalidades diferentes, e as duas entram:
   - **Micro-horário** (SRS 4.4): grade semanal das turmas ofertadas pela coordenação, usada para escolher turmas antes da matrícula.
   - **Agenda** (protótipo, §6.2): mostra o horário, a aula e a sala das disciplinas em que o aluno **está matriculado**.
+- **STATUS:** é a situação do aluno na turma (sigla do SAU, ex.: EA, AP), não um estado da oferta; diverge do SRS (Apêndice B), que a liga a `TURMA`. `TURMA` não tem status nem quantidade de alunos (esta vem de `ALUNO_TURMA`).
 - **Pré-requisitos alternativos:** criar tabela nova de grupos de pré-requisito, seguindo o protótipo (grupos "OU" de itens "E").
 - **Funcionalidades do protótipo que o SRS não cita** (Concluídas, Sem período fixo, reset para a grade oficial, ajuda, "+ Período", login por apelido, recuperação de senha): **implementar**, seguindo o protótipo, mas dentro do escopo do SRS.
 - **Regra geral:** onde o protótipo e o SRS tratam da mesma coisa, seguir o protótipo e ajustar ao que o SRS exige explicitamente. Disso decorre:
