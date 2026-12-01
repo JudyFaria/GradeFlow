@@ -25,10 +25,11 @@ def _tabelas_criadas_pelas_migracoes():
     return criadas
 
 
-def test_migracoes_criam_exatamente_as_tabelas_da_spec_005():
+def test_migracoes_criam_as_tabelas_da_spec_005():
     criadas = _tabelas_criadas_pelas_migracoes()
 
-    assert sorted(criadas) == sorted(TABELAS_ESPERADAS)
+    assert TABELAS_ESPERADAS <= set(criadas)
+    assert len(criadas) == len(set(criadas))
 
 
 def _tabelas_existentes(conexao):
@@ -39,9 +40,8 @@ def _tabelas_existentes(conexao):
 
 
 @precisa_de_banco
-def test_banco_vazio_recebe_so_as_tabelas_da_estrutura_curricular(banco):
-    assert _tabelas_existentes(banco) == (
-        TABELAS_ESPERADAS | {"migracoes_aplicadas"})
+def test_banco_vazio_recebe_as_tabelas_da_estrutura_curricular(banco):
+    assert TABELAS_ESPERADAS <= _tabelas_existentes(banco)
 
 
 @precisa_de_banco

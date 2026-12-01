@@ -17,6 +17,11 @@ TABELAS_DA_SPEC_005 = {
     "curso", "grade_curricular", "periodo", "disciplina", "codigo",
     "normal", "conjunto_optativas", "optativa_disciplina",
     "conjunto_eletivas", "eletiva_disciplina"}
+TABELAS_DA_SPEC_006_02 = {
+    "grupo_prerequisito", "grupo_prerequisito_item",
+    "disciplina_corequisito"}
+TABELAS_ESPERADAS = (
+    TABELAS_DA_SPEC_005 | TABELAS_DA_SPEC_006_02 | {"migracoes_aplicadas"})
 
 
 def _rodar(url: str) -> subprocess.CompletedProcess:
@@ -48,16 +53,14 @@ def test_comando_cria_as_tabelas_e_repetir_nao_altera_nada(schema_vazio):
 
     assert primeira.returncode == 0, primeira.stderr
     assert "Migrações aplicadas" in primeira.stdout
-    assert _tabelas(schema_vazio) == (
-        TABELAS_DA_SPEC_005 | {"migracoes_aplicadas"})
+    assert _tabelas(schema_vazio) == TABELAS_ESPERADAS
 
     registradas = _registradas(schema_vazio)
     segunda = _rodar(schema_vazio.url_da_sessao)
 
     assert segunda.returncode == 0, segunda.stderr
     assert "Nenhuma migração pendente." in segunda.stdout
-    assert _tabelas(schema_vazio) == (
-        TABELAS_DA_SPEC_005 | {"migracoes_aplicadas"})
+    assert _tabelas(schema_vazio) == TABELAS_ESPERADAS
     assert _registradas(schema_vazio) == registradas
 
 
