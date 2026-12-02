@@ -11,6 +11,7 @@ DIRETORIO_DADOS = Path(__file__).resolve().parents[1] / "dados"
 NOME_FILA = "fila_scraping.json"
 NOME_CATALOGO = "catalogo.json"
 NOME_CODIGOS = "codigos.json"
+NOME_SIGLAS = "siglas.json"
 
 
 def caminho_do_catalogo(diretorio=DIRETORIO_DADOS):
@@ -19,6 +20,10 @@ def caminho_do_catalogo(diretorio=DIRETORIO_DADOS):
 
 def caminho_dos_codigos(diretorio=DIRETORIO_DADOS):
     return Path(diretorio) / NOME_CODIGOS
+
+
+def caminho_das_siglas(diretorio=DIRETORIO_DADOS):
+    return Path(diretorio) / NOME_SIGLAS
 
 
 def caminho_da_grade(curso, diretorio=DIRETORIO_DADOS):
