@@ -9,6 +9,7 @@ from domain.prerequisito import (
     ItemDisciplina,
     ItemInformativo,
     TipoItemInformativo,
+    classificar_item,
 )
 
 
@@ -60,3 +61,25 @@ def test_itens_sao_imutaveis():
 
     with pytest.raises(dataclasses.FrozenInstanceError):
         item.codigo = "INF1008"
+
+
+# Classificação do texto coletado (spec 006, ticket 09; RN-04, RF-20).
+@pytest.mark.parametrize("texto, esperado", [
+    ("INF1007", ItemDisciplina("INF1007")),
+    ("118 créditos", ItemInformativo(
+        TipoItemInformativo.CREDITOS_MINIMOS, "118 créditos")),
+    ("PORTUGUÊS (nivel 3)", ItemInformativo(
+        TipoItemInformativo.NIVEL, "PORTUGUÊS (nivel 3)")),
+    ("CTC (nivel 2)", ItemInformativo(
+        TipoItemInformativo.NIVEL, "CTC (nivel 2)")),
+    ("120 créditose PORTUGUÊS (nivel 3)", ItemInformativo(
+        TipoItemInformativo.TEXTO, "120 créditose PORTUGUÊS (nivel 3)")),
+    ("autorização do coordenador", ItemInformativo(
+        TipoItemInformativo.TEXTO, "autorização do coordenador"))])
+def test_classifica_o_item_coletado_guardando_o_texto_original(
+        texto, esperado):
+    assert classificar_item(texto) == esperado
+
+
+def test_item_que_nao_e_codigo_nunca_bloqueia():
+    assert classificar_item("150 créditos").bloqueia is False

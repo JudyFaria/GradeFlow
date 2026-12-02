@@ -61,7 +61,7 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
 
 ### 1.2 Banco de teste
 
-- [ ] Subir um PostgreSQL descartável só de teste (Docker Compose) e rodar contra ele os testes de banco, com isolamento entre testes e teste de ponta a ponta do comando de migração (spec 006) **[N]**.
+- [x] Subir um PostgreSQL descartável só de teste (Docker Compose) e rodar contra ele os testes de banco, com isolamento entre testes e teste de ponta a ponta do comando de migração (spec 006) **[N]**.
 
 ## 2. Catálogo de disciplinas e carga de dados (§3)
 
@@ -70,21 +70,21 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
 - [x] Reconciliar as tabelas do §10 com o modelo relacional do SRS (Apêndice B): `DISCIPLINA`, `PERIODO`/`CODIGO`, `CONJUNTO_OPTATIVAS` e `OPTATIVA_DISCIPLINA` (slots e opções), `CONJUNTO_ELETIVAS` e `ELETIVA_DISCIPLINA`.
 
 ### 2.2 Tabela nova de pré-requisitos (seguindo o protótipo)
-- [ ] `GRUPO_PREREQUISITO(id PK, id_disciplina FK, ordem)`: cada grupo é uma alternativa (OU) **[N]**.
-- [ ] `GRUPO_PREREQUISITO_ITEM(id_grupo FK, ordem, tipo ∈ {disciplina, creditos_minimos, nivel, texto}, id_disciplina NULL FK, texto NULL)`: os itens do grupo são exigidos juntos (E) **[N]**.
-- [ ] Co-requisitos em tabela própria, deduplicados e simétricos.
-- [ ] `id` do grupo estável, usado na escolha do aluno (corrige §7.6) **[C]**.
+- [x] `GRUPO_PREREQUISITO(id PK, id_disciplina FK, ordem)`: cada grupo é uma alternativa (OU) **[N]**.
+- [x] `GRUPO_PREREQUISITO_ITEM(id_grupo FK, ordem, tipo ∈ {disciplina, creditos_minimos, nivel, texto}, id_disciplina NULL FK, texto NULL)`: os itens do grupo são exigidos juntos (E) **[N]**.
+- [x] Co-requisitos em tabela própria, deduplicados e simétricos.
+- [x] `id` do grupo estável, usado na escolha do aluno (corrige §7.6) **[C]**.
 
 ### 2.3 Carga
-- [ ] Seed a partir de `assets/dados_materias.json` e `assets/periodos_curriculo_atual_cc.json` (211 disciplinas, 49 na grade de CC) **[P]**.
-- [ ] Tratar a qualidade dos dados (§3.3):
-  - [ ] Deduplicar co-requisitos (ex.: `INF1039` lista `INF1403` duas vezes).
-  - [ ] Gravar os 19 itens de texto livre com o `tipo` correspondente, sem descartá-los. Esses itens são só exibidos ao aluno, nunca bloqueiam movimento.
-  - [ ] Registrar os 64 códigos de pré-requisito que não existem no catálogo.
-  - [ ] Manter os nomes como vierem, sem normalizar caixa ou acento.
-  - [ ] Aceitar `creditos = null` (contam como 0).
+- [x] Seed a partir de `assets/dados_materias.json` e `assets/periodos_curriculo_atual_cc.json` (211 disciplinas, 49 na grade de CC) **[P]**.
+- [x] Tratar a qualidade dos dados (§3.3):
+  - [x] Deduplicar co-requisitos (ex.: `INF1039` lista `INF1403` duas vezes).
+  - [x] Gravar os 19 itens de texto livre com o `tipo` correspondente, sem descartá-los. Esses itens são só exibidos ao aluno, nunca bloqueiam movimento.
+  - [x] Registrar os 64 códigos de pré-requisito que não existem no catálogo.
+  - [x] Manter os nomes como vierem, sem normalizar caixa ou acento.
+  - [x] Aceitar `creditos = null` (contam como 0).
 - [x] Coleta (§3.4) como job offline (`python -m scrapers.grade_curso <curso>` e `python -m scrapers.info_disciplina`), com saída versionada em `dados/` e vigência do currículo registrada (spec 006, ticket 06). A carga lê `dados/`.
-- [ ] Suportar mais de um curso e versões de currículo, carregando a grade mais atual no cadastro (RN-01, RN-02) **[N]**.
+- [x] Suportar mais de um curso e versões de currículo, carregando a grade mais atual no cadastro (RN-01, RN-02) **[N]**.
 
 ## 3. Domínio: objeto de valor `Semestre` (§4.1)
 

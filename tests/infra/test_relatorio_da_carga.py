@@ -10,7 +10,12 @@ from domain.montagem_da_grade import (
     OpcaoForaDoCatalogo,
 )
 from infra.gravacao_do_catalogo import GRAVADORES
-from infra.leitura_do_catalogo import Anomalias
+from infra.leitura_do_catalogo import (
+    Anomalias,
+    AnomaliasDeRequisitos,
+    ItemNaoDisciplina,
+    RequisitoDaDisciplina,
+)
 from infra.relatorio_da_carga import RelatorioDaCarga
 
 
@@ -23,7 +28,33 @@ def test_relatorio_sem_anomalias_traz_so_as_contagens():
     assert relatorio.texto().splitlines() == [
         "Carga do catálogo concluída.", "Cursos: 2", "Grades: 3",
         "Disciplinas: 10", "Códigos do tipo normal: 7",
-        "Códigos do tipo optativo: 0", "Códigos do tipo eletivo: 2"]
+        "Códigos do tipo optativo: 0", "Códigos do tipo eletivo: 2",
+        "Grupos de pré-requisito: 0", "Pares de co-requisito: 0",
+        "Arquivo de siglas ausente: a tabela STATUS não foi tocada."]
+
+
+def test_relatorio_informa_quantas_siglas_foram_gravadas_ou_atualizadas():
+    relatorio = RelatorioDaCarga(Anomalias(), siglas_gravadas=18)
+
+    assert ("Siglas de status gravadas ou atualizadas: 18"
+            in relatorio.texto().splitlines())
+
+
+def test_relatorio_lista_as_anomalias_de_requisitos_com_os_codigos():
+    relatorio = RelatorioDaCarga(Anomalias(requisitos=AnomaliasDeRequisitos(
+        prerequisitos_fora_do_catalogo=[
+            RequisitoDaDisciplina("INF1039", "CTC4002")],
+        itens_nao_disciplina=[ItemNaoDisciplina(
+            "INF1039", "creditos_minimos", "118 créditos")],
+        corequisitos_repetidos=[RequisitoDaDisciplina("INF1039", "INF1403")],
+        corequisitos_fora_do_catalogo=[
+            RequisitoDaDisciplina("INF1039", "INF1007")])))
+
+    texto = relatorio.texto()
+    for esperado in ("INF1039: CTC4002", "INF1039: INF1007",
+                     "INF1039: creditos_minimos: 118 créditos",
+                     "INF1039: INF1403"):
+        assert esperado in texto
 
 
 def test_o_relatorio_conta_todo_tipo_de_codigo_sem_tabela_propria():

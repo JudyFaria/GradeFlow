@@ -1,6 +1,6 @@
 # Spec 006: Banco de dados (banco de teste, schema completo, coleta e carga)
 
-Status: ready-for-agent
+Status: done
 
 Requisitos: RN-01, RN-02, RN-03, RN-05, RN-07, RN-08, RN-12, RN-13, RN-14, RF-04, RF-06, RF-14, RF-45, RF-54, RNF-08, RNF-12, RNF-16, RNF-17 (SRS); Apêndice B (modelo relacional).
 TO-DO: 1.2 (banco de teste), 2.2 (pré e co-requisitos), 2.3 (carga), e as tabelas das seções 6, 8, 12 e 13 que dependem do schema.

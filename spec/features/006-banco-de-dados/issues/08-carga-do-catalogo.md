@@ -1,6 +1,6 @@
 # 08: Carga do catálogo
 
-Status: ready-for-agent
+Status: done
 Blocked by: 01, 06
 
 Requisitos: RN-01, RN-02, RN-05, RF-03, RF-04, RF-06, RF-14, RNF-17, RNF-16; TO-DO 2.3.

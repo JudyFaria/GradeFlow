@@ -14,6 +14,7 @@ from domain.codigo_curricular import (
     CodigoOptativo,
     TipoDeCodigo,
 )
+from domain.prerequisito import ItemDisciplina
 
 C = TypeVar("C", bound=CodigoCurricular, contravariant=True)
 
@@ -237,3 +238,98 @@ def _gravar_linha_do_codigo(conexao, id_periodo, ordem, codigo,
         "(%s, %s, %s)",
         (tipo, nome, creditos, id_codigo, tipo, nome, creditos))
     return id_codigo
+
+
+def gravar_requisitos(contexto: Contexto, lidas) -> tuple[int, int]:
+    """Grava pré-requisitos (grupos e itens) e co-requisitos (pares).
+
+    Devolve (grupos, pares de co-requisito) gravados. O grupo mantém o id
+    enquanto o conteúdo (itens, ordem e referências) não muda; só o grupo
+    alterado é recriado.
+    """
+    conexao = contexto.conexao
+    ids = contexto.ids_disciplina
+    grupos = 0
+    pares: set[tuple[int, int]] = set()
+    for lida in lidas:
+        disciplina = lida.disciplina
+        id_disciplina = ids[str(disciplina.codigo)]
+        desejados = [
+            [_item_a_gravar(item, ids) for item in grupo.itens]
+            for grupo in disciplina.grupos_prerequisito]
+        _gravar_grupos(conexao, id_disciplina, desejados)
+        grupos += len(desejados)
+        for citado in disciplina.co_requisitos:
+            if str(citado) in ids:
+                pares.add(tuple(sorted((id_disciplina, ids[str(citado)]))))
+    _gravar_corequisitos(conexao, pares)
+    return grupos, len(pares)
+
+
+def _item_a_gravar(item, ids) -> tuple:
+    """(tipo, código, id da disciplina, texto) como fica na linha."""
+    if isinstance(item, ItemDisciplina):
+        return ("disciplina", str(item.codigo),
+                ids.get(str(item.codigo)), None)
+    return (item.tipo.value, None, None, item.texto)
+
+
+def _gravar_grupos(conexao, id_disciplina: int, desejados: list) -> None:
+    mantidos = set()
+    for id_grupo, ordem in conexao.execute(
+            "select id, ordem from grupo_prerequisito "
+            "where id_disciplina = %s", (id_disciplina,)).fetchall():
+        if ordem <= len(desejados) and _itens_do_grupo(
+                conexao, id_grupo) == desejados[ordem - 1]:
+            mantidos.add(ordem)
+        else:
+            conexao.execute(
+                "delete from grupo_prerequisito where id = %s", (id_grupo,))
+    for ordem, itens in enumerate(desejados, start=1):
+        if ordem in mantidos:
+            continue
+        id_grupo = conexao.execute(
+            "insert into grupo_prerequisito (id_disciplina, ordem) "
+            "values (%s, %s) returning id",
+            (id_disciplina, ordem)).fetchone()[0]
+        for posicao, item in enumerate(itens, start=1):
+            conexao.execute(
+                "insert into grupo_prerequisito_item (id_grupo, ordem, tipo, "
+                "codigo, id_disciplina, texto) values "
+                "(%s, %s, %s, %s, %s, %s)", (id_grupo, posicao, *item))
+
+
+def _itens_do_grupo(conexao, id_grupo: int) -> list:
+    return [tuple(linha) for linha in conexao.execute(
+        "select tipo, codigo, id_disciplina, texto "
+        "from grupo_prerequisito_item where id_grupo = %s order by ordem",
+        (id_grupo,)).fetchall()]
+
+
+def _gravar_corequisitos(conexao, pares: set) -> None:
+    atuais = {tuple(linha) for linha in conexao.execute(
+        "select id_disciplina_menor, id_disciplina_maior "
+        "from disciplina_corequisito").fetchall()}
+    for menor, maior in atuais - pares:
+        conexao.execute(
+            "delete from disciplina_corequisito "
+            "where id_disciplina_menor = %s and id_disciplina_maior = %s",
+            (menor, maior))
+    for menor, maior in sorted(pares - atuais):
+        conexao.execute(
+            "insert into disciplina_corequisito "
+            "(id_disciplina_menor, id_disciplina_maior) values (%s, %s)",
+            (menor, maior))
+
+
+def gravar_status(conexao, siglas) -> int:
+    """Grava as siglas de situação; devolve quantas foram gravadas ou
+    tiveram a descrição atualizada (as iguais não são tocadas)."""
+    alteradas = 0
+    for item in siglas:
+        alteradas += conexao.execute(
+            "insert into status (sigla, descricao) values (%s, %s) "
+            "on conflict (sigla) do update set descricao = excluded.descricao "
+            "where status.descricao is distinct from excluded.descricao",
+            (item.sigla, item.descricao)).rowcount
+    return alteradas

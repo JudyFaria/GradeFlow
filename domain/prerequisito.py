@@ -3,6 +3,7 @@
 Só o item de disciplina bloqueia a movimentação; os informativos (ex.:
 "118 créditos", "PORTUGUÊS (nivel 3)") são apenas exibidos (spec 005, R4).
 """
+import re
 from dataclasses import dataclass
 from enum import Enum
 
@@ -57,3 +58,31 @@ class GrupoPrerequisito:
             raise DadoCurricularInvalido(
                 "Grupo de pré-requisito sem itens.")
         object.__setattr__(self, "itens", itens)
+
+
+_CREDITOS = re.compile(r"\d+ créditos")
+_NIVEL = re.compile(r"[^()\d]+ \(nivel \d+\)")
+
+
+def classificar_item(texto: str) -> ItemPrerequisito:
+    """Item como coletado -> item tipado; o texto original fica guardado.
+
+    Código `AAA9999` é disciplina; "N créditos", créditos mínimos;
+    "NOME (nivel N)", nível; o resto (inclusive texto colado, como
+    "120 créditose PORTUGUÊS (nivel 3)") é texto. Só disciplina bloqueia.
+    """
+    if _e_codigo(texto):
+        return ItemDisciplina(texto)
+    if isinstance(texto, str) and _CREDITOS.fullmatch(texto):
+        return ItemInformativo(TipoItemInformativo.CREDITOS_MINIMOS, texto)
+    if isinstance(texto, str) and _NIVEL.fullmatch(texto):
+        return ItemInformativo(TipoItemInformativo.NIVEL, texto)
+    return ItemInformativo(TipoItemInformativo.TEXTO, texto)
+
+
+def _e_codigo(texto) -> bool:
+    try:
+        CodigoAcademico(texto)
+    except DadoCurricularInvalido:
+        return False
+    return True

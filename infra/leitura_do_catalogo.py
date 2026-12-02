@@ -6,6 +6,7 @@ antes de qualquer gravação (spec 006, tickets 08 e 12). Dado recusado pelo
 domínio sobe como `ErroDeDominio`; arquivo ilegível, como `DadosIlegiveis`.
 """
 import json
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -13,9 +14,17 @@ from domain.disciplina import Disciplina
 from domain.grade_curricular import GradeCurricular
 from domain.linha_da_grade import EntradaDoCatalogo, LinhaDaGrade
 from domain.montagem_da_grade import AnomaliasDaGrade, montar_grade
+from domain.prerequisito import (
+    GrupoPrerequisito,
+    ItemInformativo,
+    classificar_item,
+)
 
 NOME_CATALOGO = "catalogo.json"
 NOME_CURSOS = "cursos.json"
+NOME_SIGLAS = "siglas.json"
+NIVEL_DAS_SIGLAS = "Graduação"
+LISTA_DAS_SIGLAS = "Situação em disciplina"
 PASTA_GRADES = "grades"
 
 
@@ -23,12 +32,49 @@ class DadosIlegiveis(Exception):
     """Arquivo ausente, que não é JSON válido ou fora do formato."""
 
 
+@dataclass(frozen=True)
+class RequisitoDaDisciplina:
+    """Um requisito citado por uma disciplina (pré ou co-requisito)."""
+    disciplina: str
+    codigo: str
+
+
+@dataclass(frozen=True)
+class ItemNaoDisciplina:
+    """Item de pré-requisito que não é código, com o tipo atribuído."""
+    disciplina: str
+    tipo: str
+    texto: str
+
+
+@dataclass
+class AnomaliasDeRequisitos:
+    """Dados de pré e co-requisitos que a carga tratou (ticket 09)."""
+    prerequisitos_fora_do_catalogo: list[RequisitoDaDisciplina] = field(
+        default_factory=list)
+    itens_nao_disciplina: list[ItemNaoDisciplina] = field(
+        default_factory=list)
+    corequisitos_repetidos: list[RequisitoDaDisciplina] = field(
+        default_factory=list)
+    corequisitos_fora_do_catalogo: list[RequisitoDaDisciplina] = field(
+        default_factory=list)
+
+
 @dataclass
 class Anomalias:
     """As da montagem das grades mais as da leitura dos arquivos."""
     da_montagem: AnomaliasDaGrade = field(default_factory=AnomaliasDaGrade)
+    requisitos: AnomaliasDeRequisitos = field(
+        default_factory=AnomaliasDeRequisitos)
     cursos_sem_nome: list[str] = field(default_factory=list)
     disciplinas_sem_nome: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class SiglaDeStatus:
+    """Situação do aluno em disciplina (AP, EA, RF...), como no SAU."""
+    sigla: str
+    descricao: str
 
 
 @dataclass(frozen=True)
@@ -49,6 +95,7 @@ class DadosLidos:
     disciplinas: tuple[DisciplinaLida, ...]
     grades: tuple[CursoLido, ...]
     anomalias: Anomalias
+    siglas: tuple[SiglaDeStatus, ...] | None = None  # None: sem arquivo
 
 
 @dataclass(frozen=True)
@@ -73,13 +120,16 @@ def ler(diretorio: Path) -> DadosLidos:
         NOME_CATALOGO, lambda: _entradas(dados_do_catalogo))
     brutas = [_ler_grade_do_arquivo(arquivo) for arquivo in sorted(
         (diretorio / PASTA_GRADES).glob("*.json"))]
+    requisitos = AnomaliasDeRequisitos()
     disciplinas, disciplinas_sem_nome = _montar_disciplinas(
-        dados_do_catalogo, _nomes_nas_grades(brutas))
+        dados_do_catalogo, _nomes_nas_grades(brutas), requisitos)
     cursos, da_montagem, cursos_sem_nome = _montar_cursos(
         brutas, catalogo, nomes_de_cursos)
     return DadosLidos(
         disciplinas, cursos,
-        Anomalias(da_montagem, cursos_sem_nome, disciplinas_sem_nome))
+        Anomalias(da_montagem, requisitos, cursos_sem_nome,
+                  disciplinas_sem_nome),
+        _ler_siglas(diretorio / NOME_SIGLAS))
 
 
 def _ler_json(caminho: Path, obrigatorio: bool):
@@ -145,7 +195,49 @@ def _nomes_nas_grades(brutas) -> dict[str, str]:
     return nomes
 
 
-def _montar_disciplinas(dados_do_catalogo, nomes_nas_grades):
+def _ler_siglas(caminho: Path) -> tuple[SiglaDeStatus, ...] | None:
+    """Só a lista "situação em disciplina" da Graduação; None sem arquivo."""
+    if not caminho.exists():
+        return None
+    dados = _ler_json(caminho, obrigatorio=True)
+    return _com_formato(NOME_SIGLAS, lambda: tuple(
+        SiglaDeStatus(item["sigla"], item["descricao"]) for item in dados
+        if item["nivel"] == NIVEL_DAS_SIGLAS
+        and item["lista"] == LISTA_DAS_SIGLAS))
+
+
+def _montar_requisitos(codigo, dados, catalogo, anomalias):
+    """Grupos de pré-requisito e co-requisitos da disciplina, tipados.
+
+    Cada anomalia vai para `anomalias`; o domínio recusa o requisito que a
+    disciplina faz a si mesma.
+    """
+    grupos = []
+    for grupo in dados.get("pre_requisitos") or []:
+        itens = tuple(classificar_item(texto) for texto in grupo)
+        for item in itens:
+            if isinstance(item, ItemInformativo):
+                anomalias.itens_nao_disciplina.append(ItemNaoDisciplina(
+                    codigo, item.tipo.value, item.texto))
+            elif item.codigo not in catalogo and item.codigo != codigo:
+                ausente = RequisitoDaDisciplina(codigo, str(item.codigo))
+                if ausente not in anomalias.prerequisitos_fora_do_catalogo:
+                    anomalias.prerequisitos_fora_do_catalogo.append(ausente)
+        if itens:
+            grupos.append(GrupoPrerequisito(itens))
+    coletados = list(dados.get("co_requisitos") or [])
+    for repetido, vezes in Counter(coletados).items():
+        if vezes > 1:
+            anomalias.corequisitos_repetidos.append(
+                RequisitoDaDisciplina(codigo, repetido))
+    for citado in dict.fromkeys(coletados):
+        if citado not in catalogo:
+            anomalias.corequisitos_fora_do_catalogo.append(
+                RequisitoDaDisciplina(codigo, citado))
+    return tuple(grupos), tuple(coletados)
+
+
+def _montar_disciplinas(dados_do_catalogo, nomes_nas_grades, anomalias):
     """Disciplinas do catálogo e os códigos que ficaram sem nome nenhum."""
     disciplinas, sem_nome = [], []
     for codigo, dados in sorted(dados_do_catalogo.items()):
@@ -157,8 +249,11 @@ def _montar_disciplinas(dados_do_catalogo, nomes_nas_grades):
             if nome is None:
                 sem_nome.append(codigo)
                 nome = codigo
+        grupos, co_requisitos = _montar_requisitos(
+            codigo, dados, dados_do_catalogo, anomalias)
         disciplinas.append(DisciplinaLida(
-            Disciplina(codigo, nome, dados.get("creditos")),
+            Disciplina(codigo, nome, dados.get("creditos"), grupos,
+                       co_requisitos),
             dados.get("ementa")))
     return tuple(disciplinas), sem_nome
 

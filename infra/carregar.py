@@ -1,8 +1,9 @@
 """Carga do catálogo: `python -m infra.carregar [diretório de dados]`.
 
-Popula cursos, grades por vigência, disciplinas e códigos curriculares
-(normais, optativos e eletivos) a partir do diretório de dados versionado
-(spec 006, tickets 08 e 12; RNF-17). Roda por comando, contra a
+Popula cursos, grades por vigência, disciplinas, códigos curriculares
+(normais, optativos e eletivos), pré e co-requisitos e as siglas de STATUS
+a partir do diretório de dados versionado (spec 006, tickets 08 a 12;
+RNF-17). Roda por comando, contra a
 `DATABASE_URL` (banco de teste, banco local ou Neon), nunca na subida da
 aplicação. Tudo numa única transação: qualquer erro desfaz a carga inteira.
 Idempotente: só grava o que mudou.
@@ -70,6 +71,11 @@ def _gravar(conexao, dados) -> RelatorioDaCarga:
     contexto = gravacao.Contexto(
         conexao, gravacao.gravar_disciplinas(conexao, dados.disciplinas))
     relatorio.disciplinas = len(contexto.ids_disciplina)
+    relatorio.grupos_de_prerequisito, relatorio.pares_de_corequisito = (
+        gravacao.gravar_requisitos(contexto, dados.disciplinas))
+    if dados.siglas is not None:
+        relatorio.siglas_gravadas = gravacao.gravar_status(
+            conexao, dados.siglas)
     for curso in dados.grades:
         id_curso = gravacao.gravar_curso(
             conexao, curso.curso, curso.nome_do_curso)
