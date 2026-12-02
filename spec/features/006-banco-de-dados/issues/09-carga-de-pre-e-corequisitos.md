@@ -1,7 +1,7 @@
 # 09: Carga de pré e co-requisitos
 
 Status: ready-for-agent
-Blocked by: 02, 08
+Blocked by: 02, 08, 12
 
 Requisitos: RN-03, RN-04, RF-20, RNF-17; TO-DO 2.2 e 2.3; §3.3, §7.6.
 Spec: `spec.md` desta pasta.

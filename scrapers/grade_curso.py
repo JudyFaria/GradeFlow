@@ -1,4 +1,6 @@
-"""Coleta da grade (código -> período) do currículo atual de um curso.
+"""Coleta da grade do currículo atual de um curso: código -> período e as
+linhas da grade (período, código, nome, créditos), como a página do curso
+as traz.
 
 Uso: python -m scrapers.grade_curso <curso>   (ex.: ciencia_computacao)
 """
@@ -36,10 +38,14 @@ def _tabela_curriculo_atual(tabelas):
     return tabelas[0], None
 
 
-def extrair_grade(html):
-    """HTML -> (código -> período, rótulo do currículo atual).
+def extrair_linhas(html):
+    """HTML -> (linhas do currículo atual, rótulo do currículo).
 
-    Código em mais de um período fica com o menor.
+    Uma entrada por linha da tabela, na ordem da página: período, código, nome
+    e créditos como a grade os traz. O mesmo código pode aparecer em vários
+    períodos com créditos diferentes (ex.: eletivas); cada linha vira uma
+    posição da grade.
+    Créditos ilegíveis ficam nulos.
     """
     soup = BeautifulSoup(html, 'html.parser')
     tabelas = soup.find_all('table', class_='ccg_tabela_periodizacao')
@@ -50,7 +56,7 @@ def extrair_grade(html):
     tabela, rotulo = _tabela_curriculo_atual(tabelas)
 
     periodo_atual = None
-    mapeamento = {}
+    linhas = []
     for linha in tabela.find_all('tr'):
         colunas = linha.find_all('td')
         if not colunas:
@@ -63,12 +69,40 @@ def extrair_grade(html):
             continue
         codigo = colunas[0].get_text().replace('\xa0', '').strip()
         if PADRAO_CODIGO.match(codigo) and periodo_atual is not None:
-            if codigo not in mapeamento or periodo_atual < mapeamento[codigo]:
-                mapeamento[codigo] = periodo_atual
-    if not mapeamento:
+            linhas.append({
+                "periodo": periodo_atual,
+                "codigo": codigo,
+                "nome": _texto_da_coluna(colunas, 1),
+                "creditos": _creditos_da_coluna(colunas, 2)})
+    if not linhas:
         raise ErroDeColeta(
             "A página está fora do formato esperado: a tabela de "
             "periodização não trouxe nenhuma disciplina.")
+    return linhas, rotulo
+
+
+def _texto_da_coluna(colunas, indice):
+    if len(colunas) <= indice:
+        return ''
+    return ' '.join(colunas[indice].get_text().replace('\xa0', ' ').split())
+
+
+def _creditos_da_coluna(colunas, indice):
+    texto = _texto_da_coluna(colunas, indice)
+    return int(texto) if texto.isdigit() else None
+
+
+def extrair_grade(html):
+    """HTML -> (código -> período, rótulo do currículo atual).
+
+    Código em mais de um período fica com o menor.
+    """
+    linhas, rotulo = extrair_linhas(html)
+    mapeamento = {}
+    for linha in linhas:
+        codigo, periodo = linha["codigo"], linha["periodo"]
+        if codigo not in mapeamento or periodo < mapeamento[codigo]:
+            mapeamento[codigo] = periodo
     return dict(sorted(mapeamento.items())), rotulo
 
 
@@ -80,13 +114,16 @@ def ano_de_vigencia(rotulo, data_coleta):
     return data_coleta.year
 
 
-def montar_arquivo_de_grade(periodos, rotulo, data_coleta):
-    return {
+def montar_arquivo_de_grade(periodos, rotulo, data_coleta, linhas=None):
+    arquivo = {
         "curriculo": rotulo,
         "vigencia": ano_de_vigencia(rotulo, data_coleta),
         "coletado_em": data_coleta.isoformat(),
         "periodos": periodos,
     }
+    if linhas is not None:
+        arquivo["linhas"] = linhas
+    return arquivo
 
 
 def coletar_grade(curso, diretorio=dados.DIRETORIO_DADOS, buscar=None,
@@ -94,8 +131,9 @@ def coletar_grade(curso, diretorio=dados.DIRETORIO_DADOS, buscar=None,
     """Baixa, valida e só então grava a grade e a lista de códigos."""
     html = (buscar or buscar_html_do_curso)(curso)
     periodos, rotulo = extrair_grade(html)
+    linhas, _ = extrair_linhas(html)
     arquivo = montar_arquivo_de_grade(
-        periodos, rotulo, hoje or datetime.date.today())
+        periodos, rotulo, hoje or datetime.date.today(), linhas)
 
     caminho_codigos = dados.caminho_dos_codigos(diretorio)
     existentes = set(dados.ler_json(caminho_codigos, padrao=[]))

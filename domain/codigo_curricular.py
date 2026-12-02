@@ -44,6 +44,8 @@ class CodigoNormal(CodigoCurricular):
 
 @dataclass(frozen=True)
 class CodigoOptativo(CodigoCurricular):
+    # `opcoes` pode estar vazio enquanto a coleta não trouxe o conjunto
+    # (ex.: ENG0382); o código segue optativo e o relatório da carga avisa.
     opcoes: tuple[CodigoAcademico, ...]
     nome: str | None = None
     creditos: int | None = None
@@ -53,10 +55,6 @@ class CodigoOptativo(CodigoCurricular):
         opcoes = tuple(
             CodigoAcademico(o, f"Código optativo {self.codigo}, opção")
             for o in self.opcoes)
-        if not opcoes:
-            raise DadoCurricularInvalido(
-                f"Código optativo {self.codigo}: precisa de ao menos uma "
-                f"disciplina no conjunto.")
         repetidas = sorted({o for o in opcoes if opcoes.count(o) > 1})
         if repetidas:
             raise DadoCurricularInvalido(

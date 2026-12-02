@@ -1,7 +1,12 @@
 """Grade curricular: períodos e agregado (spec 005, CA16 a CA19)."""
 import pytest
 
-from domain.codigo_curricular import CodigoNormal
+from domain.codigo_curricular import (
+    CodigoEletivo,
+    CodigoNormal,
+    CodigoOptativo,
+    TipoEletiva,
+)
 from domain.erros import DadoCurricularInvalido
 from domain.grade_curricular import (
     LIMITE_DE_CREDITOS_POR_PERIODO,
@@ -65,8 +70,28 @@ def test_recusa_grade_com_numero_de_periodo_repetido():
             Periodo(1, [_normal("INF1008")])])
 
 
-def test_recusa_grade_com_mesmo_codigo_em_mais_de_um_periodo():
+def test_recusa_codigo_normal_em_mais_de_um_periodo():
     with pytest.raises(DadoCurricularInvalido, match="INF1007"):
         GradeCurricular("CC", 2024, [
             Periodo(1, [_normal("INF1007")]),
             Periodo(2, [_normal("INF1007")])])
+
+
+def test_aceita_optativo_e_eletivo_repetidos_em_periodos_diferentes():
+    """Cada ocorrência é uma posição (ex.: ELO0900 nos períodos 6 e 8)."""
+    eletivo = CodigoEletivo("ELO0900", TipoEletiva.ORIENTACAO, 4)
+    optativo = CodigoOptativo("EXT0100", ["EXT1100"], creditos=4)
+
+    grade = GradeCurricular("CC", 2024, [
+        Periodo(6, [eletivo, optativo]), Periodo(8, [eletivo, optativo])])
+
+    assert [len(p.codigos) for p in grade.periodos] == [2, 2]
+
+
+def test_aceita_optativo_e_eletivo_repetidos_no_mesmo_periodo():
+    eletivo = CodigoEletivo("ELL0900", TipoEletiva.LIVRE, 4)
+    optativo = CodigoOptativo("EXT0100", ["EXT1100"], creditos=4)
+
+    periodo = Periodo(8, [eletivo, eletivo, optativo, optativo])
+
+    assert len(periodo.codigos) == 4

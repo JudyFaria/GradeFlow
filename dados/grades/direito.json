@@ -1,7 +1,7 @@
 {
-    "curriculo": null,
-    "vigencia": 2026,
-    "coletado_em": "2026-11-12",
+    "curriculo": "Periodização - Bacharelado em Direito -   diurno Contencioso (Currículo 2023)",
+    "vigencia": 2023,
+    "coletado_em": "2026-12-02",
     "periodos": {
         "ACP0900": 10,
         "CRE0712": 3,
@@ -80,5 +80,469 @@
         "SOC0203": 2,
         "SOC1101": 1,
         "SOC1606": 1
-    }
+    },
+    "linhas": [
+        {
+            "periodo": 1,
+            "codigo": "ECO1115",
+            "nome": "Economia Política",
+            "creditos": 4
+        },
+        {
+            "periodo": 1,
+            "codigo": "HIS0201",
+            "nome": "Optativas História-NUCLEO BAS CCS GEO-JUR-COM-ADM-SOC-SER",
+            "creditos": 4
+        },
+        {
+            "periodo": 1,
+            "codigo": "JUR1003",
+            "nome": "História do Direito",
+            "creditos": 2
+        },
+        {
+            "periodo": 1,
+            "codigo": "JUR1004",
+            "nome": "Direito Romano",
+            "creditos": 2
+        },
+        {
+            "periodo": 1,
+            "codigo": "JUR1031",
+            "nome": "Introdução ao Direito I",
+            "creditos": 4
+        },
+        {
+            "periodo": 1,
+            "codigo": "JUR1165",
+            "nome": "Criminologia",
+            "creditos": 2
+        },
+        {
+            "periodo": 1,
+            "codigo": "JUR1860",
+            "nome": "Pessoas",
+            "creditos": 2
+        },
+        {
+            "periodo": 1,
+            "codigo": "SOC1101",
+            "nome": "Aventura Sociológica (Sociologia I)",
+            "creditos": 4
+        },
+        {
+            "periodo": 1,
+            "codigo": "SOC1606",
+            "nome": "Democracia e Realidade Social",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "CRE1200",
+            "nome": "O Humano e o Fenômeno Religioso",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "FIL0201",
+            "nome": "Optativas de Filosofia-NUCLEO BAS CCS COM-JUR-GEO-HIS-ADM-SOC-SER-ECO",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "JUR1029",
+            "nome": "Direito, Psicologia e Subjetividade",
+            "creditos": 2
+        },
+        {
+            "periodo": 2,
+            "codigo": "JUR1034",
+            "nome": "Extensão no Direito: fundamentos teóricos e metodológicos",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "JUR1037",
+            "nome": "Sociologia do Direito e da Administração da Justiça",
+            "creditos": 2
+        },
+        {
+            "periodo": 2,
+            "codigo": "JUR1131",
+            "nome": "Direito Penal I",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "JUR1430",
+            "nome": "Teoria do Estado",
+            "creditos": 2
+        },
+        {
+            "periodo": 2,
+            "codigo": "JUR1861",
+            "nome": "Bens e Negócio Jurídico",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "SOC0203",
+            "nome": "Optativa de Antropologia - NUCL BAS CCS JUR-HIS-COM-ADM-SER",
+            "creditos": 2
+        },
+        {
+            "periodo": 3,
+            "codigo": "CRE0712",
+            "nome": "Optativas de Cristianismo",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "JUR1033",
+            "nome": "Teoria do Direito",
+            "creditos": 2
+        },
+        {
+            "periodo": 3,
+            "codigo": "JUR1039",
+            "nome": "Direito e Relações Raciais",
+            "creditos": 2
+        },
+        {
+            "periodo": 3,
+            "codigo": "JUR1132",
+            "nome": "Direito Penal II",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "JUR1431",
+            "nome": "Direito Constitucional I",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "JUR1530",
+            "nome": "Teoria Geral do Processo",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "JUR1634",
+            "nome": "Direito Internacional Público I",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "JUR1867",
+            "nome": "Teoria das Obrigações",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "CRE1241",
+            "nome": "Ética Cristã",
+            "creditos": 2
+        },
+        {
+            "periodo": 4,
+            "codigo": "JUR1035",
+            "nome": "Filosofia do Direito",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "JUR1163",
+            "nome": "Direito Penal III",
+            "creditos": 2
+        },
+        {
+            "periodo": 4,
+            "codigo": "JUR1360",
+            "nome": "Direito Comparado",
+            "creditos": 2
+        },
+        {
+            "periodo": 4,
+            "codigo": "JUR1438",
+            "nome": "Direito Constitucional II",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "JUR1531",
+            "nome": "Direito Processual Civil I",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "JUR1635",
+            "nome": "Direito Internacional Público II",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "JUR1868",
+            "nome": "Responsabilidade Civil",
+            "creditos": 2
+        },
+        {
+            "periodo": 4,
+            "codigo": "JUR1869",
+            "nome": "Teoria dos Contratos I",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "JUR1261",
+            "nome": "Teoria da Empresa",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "JUR1439",
+            "nome": "Direito Constitucional III",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "JUR1464",
+            "nome": "Direito Administrativo I",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "JUR1532",
+            "nome": "Direito Processual Civil II",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "JUR1536",
+            "nome": "Direito Processual Penal",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "JUR1731",
+            "nome": "Direito do Trabalho I",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "JUR1834",
+            "nome": "Direito do Consumidor",
+            "creditos": 2
+        },
+        {
+            "periodo": 5,
+            "codigo": "JUR1864",
+            "nome": "Teoria dos Contratos II",
+            "creditos": 2
+        },
+        {
+            "periodo": 6,
+            "codigo": "JUR1262",
+            "nome": "Direito Societário I",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "JUR1331",
+            "nome": "Direito Tributário",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "JUR1435",
+            "nome": "Direito Administrativo II",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "JUR1533",
+            "nome": "Direito Processual Civil III",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "JUR1732",
+            "nome": "Direito do Trabalho II",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "JUR1836",
+            "nome": "Direito de Família e Procedimentos Correlatos",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "JUR1865",
+            "nome": "Direito das Coisas I",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "JUR1233",
+            "nome": "Títulos de Crédito",
+            "creditos": 2
+        },
+        {
+            "periodo": 7,
+            "codigo": "JUR1341",
+            "nome": "Tributos",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "JUR1542",
+            "nome": "Direito Processual Penal II",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "JUR1564",
+            "nome": "Direito Processual do Trabalho",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "JUR1837",
+            "nome": "Direito das Sucessões e Procedimentos Correlatos",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "JUR1866",
+            "nome": "Direito das Coisas II",
+            "creditos": 2
+        },
+        {
+            "periodo": 7,
+            "codigo": "JUR1991",
+            "nome": "Prática Jurídica e Extensionista I",
+            "creditos": 6
+        },
+        {
+            "periodo": 8,
+            "codigo": "JUR1036",
+            "nome": "Metodologia da Pesquisa",
+            "creditos": 2
+        },
+        {
+            "periodo": 8,
+            "codigo": "JUR1147",
+            "nome": "Direito Ambiental",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "JUR1265",
+            "nome": "Falências",
+            "creditos": 2
+        },
+        {
+            "periodo": 8,
+            "codigo": "JUR1460",
+            "nome": "Jurisdição Constitucional",
+            "creditos": 2
+        },
+        {
+            "periodo": 8,
+            "codigo": "JUR1636",
+            "nome": "Direito Internacional Privado",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "JUR1992",
+            "nome": "Prática Jurídica e Extensionista II",
+            "creditos": 6
+        },
+        {
+            "periodo": 8,
+            "codigo": "JUR1541",
+            "nome": "Procedimentos Especiais",
+            "creditos": 4
+        },
+        {
+            "periodo": 9,
+            "codigo": "CRE1275",
+            "nome": "Ética Socioambiental e Direitos Humanos",
+            "creditos": 2
+        },
+        {
+            "periodo": 9,
+            "codigo": "JUR1915",
+            "nome": "Monografia I",
+            "creditos": 2
+        },
+        {
+            "periodo": 9,
+            "codigo": "JUR1993",
+            "nome": "Prática Jurídica e Extensionista III",
+            "creditos": 2
+        },
+        {
+            "periodo": 9,
+            "codigo": "JUR1994",
+            "nome": "Prática Jurídica e Extensionista IV",
+            "creditos": 2
+        },
+        {
+            "periodo": 10,
+            "codigo": "JUR1916",
+            "nome": "Monografia II",
+            "creditos": 2
+        },
+        {
+            "periodo": 10,
+            "codigo": "JUR1995",
+            "nome": "Prática Jurídica e Extensionista V",
+            "creditos": 4
+        },
+        {
+            "periodo": 10,
+            "codigo": "ACP0900",
+            "nome": "Atividades Complementares",
+            "creditos": 19
+        },
+        {
+            "periodo": 10,
+            "codigo": "ELL0900",
+            "nome": "Eletivas Livres dentro /fora Dpto",
+            "creditos": 10
+        },
+        {
+            "periodo": 10,
+            "codigo": "JUR1240",
+            "nome": "Negociação, Mediação e Arbitragem",
+            "creditos": 4
+        },
+        {
+            "periodo": 10,
+            "codigo": "JUR1340",
+            "nome": "Processo Tributário",
+            "creditos": 4
+        },
+        {
+            "periodo": 10,
+            "codigo": "JUR1441",
+            "nome": "Direitos Humanos",
+            "creditos": 4
+        },
+        {
+            "periodo": 10,
+            "codigo": "JUR1540",
+            "nome": "Ações Coletivas",
+            "creditos": 4
+        },
+        {
+            "periodo": 10,
+            "codigo": "JUR1561",
+            "nome": "Procedimentos Especiais II",
+            "creditos": 2
+        }
+    ]
 }

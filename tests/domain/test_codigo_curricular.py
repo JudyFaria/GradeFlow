@@ -52,9 +52,11 @@ def test_codigo_optativo_sem_creditos_conta_zero():
     assert com.creditos_contabilizados == 4
 
 
-def test_recusa_optativo_sem_opcoes():
-    with pytest.raises(DadoCurricularInvalido, match="INF0308"):
-        CodigoOptativo("INF0308", [])
+def test_aceita_optativo_cujas_opcoes_ainda_nao_foram_coletadas():
+    codigo = CodigoOptativo("ENG0382", [], creditos=4)
+
+    assert codigo.opcoes == ()
+    assert codigo.creditos_contabilizados == 4
 
 
 def test_recusa_optativo_com_opcao_repetida():

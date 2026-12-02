@@ -15,6 +15,7 @@ flowchart TD
     T09["09 Carga de pré e co-requisitos"]
     T10["10 Carga de STATUS"]
     T11["11 Fechamento da spec 006"]
+    T12["12 Refatoração da carga"]
     T01 --> T02
     T01 --> T03
     T01 --> T04
@@ -25,9 +26,11 @@ flowchart TD
     T01 --> T08
     T06 --> T08
     T02 --> T09
-    T08 --> T09
+    T08 --> T12
+    T12 --> T09
     T03 --> T10
     T07 --> T10
+    T12 --> T10
     T08 --> T10
     T01 --> T11
     T02 --> T11
@@ -39,4 +42,5 @@ flowchart TD
     T08 --> T11
     T09 --> T11
     T10 --> T11
+    T12 --> T11
 ```

@@ -1,7 +1,7 @@
 # 11: Fechamento da spec 006
 
 Status: ready-for-agent
-Blocked by: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10
+Blocked by: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 12
 
 Requisitos: RNF-16; spec 005; TO-DO 0.1, 1.2, 2.2, 2.3.
 Spec: `spec.md` desta pasta.

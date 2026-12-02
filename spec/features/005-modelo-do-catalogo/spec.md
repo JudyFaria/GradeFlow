@@ -34,14 +34,14 @@ Não há ator final (Aluno ou Coordenação) nem tela nesta feature. Os benefici
 ### Grade curricular
 
 - [x] CA12: Dado código curricular normal, quando é criado, então corresponde a exatamente uma disciplina (RN-05).
-- [x] CA13: Dado código curricular optativo, quando é criado, então tem uma ou mais disciplinas que podem satisfazê-lo, sem repetição, na ordem informada, e pode ter nome e créditos próprios (créditos ausentes contam 0 até a escolha da optativa) (RN-05, RF-24; §3.3 item 5).
+- [x] CA13: Dado código curricular optativo, quando é criado, então tem as disciplinas que podem satisfazê-lo (uma ou mais; vazio só enquanto a coleta não trouxe o conjunto, spec 006 ticket 08), sem repetição, na ordem informada, e pode ter nome e créditos próprios (créditos ausentes contam 0 até a escolha da optativa) (RN-05, RF-24; §3.3 item 5).
 - [x] CA14: Dado código curricular eletivo (grupo de eletivas), quando é criado, então tem o código do grupo, o tipo de eletiva (livre ou orientação) e o total de créditos a completar, maior que zero; não traz lista de disciplinas, pois elas são inseridas pelo aluno (RN-05, RN-15, RF-25; D8, D9).
 - [x] CA14b: Dado grupo eletivo de 16 créditos, quando se informa uma disciplina de 4 créditos adicionada a ele, então faltam 12 créditos para concluir o grupo; com disciplinas que somam 16 ou mais, faltam 0, nunca um valor negativo (o excedente não é contabilizado, RN-15). Créditos ausentes contam 0.
-- [x] CA15 (exceção): Dado código normal sem disciplina, optativo sem disciplinas ou com disciplina repetida, ou eletivo sem tipo de eletiva ou com total de créditos ausente, zero ou negativo, quando é criado, então a criação é recusada explicando o problema e o código.
+- [x] CA15 (exceção): Dado código normal sem disciplina, optativo com disciplina repetida entre as opções, ou eletivo sem tipo de eletiva ou com total de créditos ausente, zero ou negativo, quando é criado, então a criação é recusada explicando o problema e o código.
 - [x] CA16: Dado período da grade, quando é criado sem informar o limite de créditos, então o limite é 30, o mesmo para todo aluno e toda grade (D5).
 - [x] CA17 (exceção): Dado período com número menor que 1, limite de créditos diferente de 30 ou sem códigos curriculares, quando é criado, então a criação é recusada (RN-02, D5).
 - [x] CA18: Dada grade curricular de um curso com ano de vigência e um ou mais períodos, quando é criada, então guarda os períodos em ordem de número (RN-02).
-- [x] CA19 (exceção): Dada grade sem períodos, com dois períodos de mesmo número ou com o mesmo código curricular em mais de um período, quando é criada, então a criação é recusada indicando o período ou o código repetido.
+- [x] CA19 (exceção): Dada grade sem períodos, com dois períodos de mesmo número ou com o mesmo código normal repetido (no período ou em mais de um período), quando é criada, então a criação é recusada indicando o período ou o código repetido. Código optativo e eletivo podem se repetir, no mesmo período ou em períodos diferentes: cada ocorrência é uma posição da grade (spec 006, ticket 08).
 
 ### Banco
 

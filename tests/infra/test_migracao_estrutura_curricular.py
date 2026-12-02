@@ -163,3 +163,33 @@ def test_banco_aceita_conjunto_de_eletivas_de_orientacao(banco):
 
     assert banco.execute(
         "select creditos_minimos from conjunto_eletivas").fetchone()[0] == 16
+
+
+def _periodo_8(conexao):
+    id_grade = _grade(conexao)
+    return conexao.execute(
+        "insert into periodo (id_grade, numero) values (%s, 8) returning id",
+        (id_grade,)).fetchone()[0]
+
+
+@precisa_de_banco
+def test_banco_aceita_o_mesmo_codigo_mais_de_uma_vez_no_periodo_com_ordem_diferente(  # noqa: E501
+        banco):
+    id_periodo = _periodo_8(banco)
+    for ordem in (1, 2):
+        banco.execute(
+            "insert into codigo (id_periodo, codigo, tipo, ordem) "
+            "values (%s, 'ELL0900', 'eletivo', %s)", (id_periodo, ordem))
+
+    assert banco.execute("select count(*) from codigo").fetchone()[0] == 2
+
+
+@precisa_de_banco
+def test_banco_recusa_o_mesmo_codigo_com_a_mesma_ordem_no_periodo_8(banco):
+    id_periodo = _periodo_8(banco)
+    banco.execute(
+        "insert into codigo (id_periodo, codigo, tipo) "
+        "values (%s, 'ELL0900', 'eletivo')", (id_periodo,))
+
+    _recusa(banco, "insert into codigo (id_periodo, codigo, tipo) "
+                   "values (%s, 'ELL0900', 'eletivo')", (id_periodo,))

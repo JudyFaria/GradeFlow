@@ -1,7 +1,7 @@
 {
-    "curriculo": null,
-    "vigencia": 2026,
-    "coletado_em": "2026-11-12",
+    "curriculo": "Periodização - Engenharia de Computação (Currículo 2023)",
+    "vigencia": 2023,
+    "coletado_em": "2026-12-02",
     "periodos": {
         "ACP0900": 10,
         "CRE0712": 6,
@@ -70,5 +70,421 @@
         "MAT4174": 4,
         "MAT4200": 2,
         "MAT4202": 3
-    }
+    },
+    "linhas": [
+        {
+            "periodo": 1,
+            "codigo": "ENG4010",
+            "nome": "Projeto Integrado - Sustentabilidade",
+            "creditos": 4
+        },
+        {
+            "periodo": 1,
+            "codigo": "EMP1310",
+            "nome": "Comunicação e Trabalho em Equipe",
+            "creditos": 2
+        },
+        {
+            "periodo": 1,
+            "codigo": "ENG4025",
+            "nome": "Ciências Ambientais",
+            "creditos": 2
+        },
+        {
+            "periodo": 1,
+            "codigo": "CTC4001",
+            "nome": "Instrumentação e Medição",
+            "creditos": 4
+        },
+        {
+            "periodo": 1,
+            "codigo": "CTC4002",
+            "nome": "Modelagem e Programação",
+            "creditos": 6
+        },
+        {
+            "periodo": 1,
+            "codigo": "CTC4003",
+            "nome": "Desenho Técnico e Geometria Analítica",
+            "creditos": 2
+        },
+        {
+            "periodo": 1,
+            "codigo": "CRE1200",
+            "nome": "O Humano e o Fenômeno Religioso",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "ENG4021",
+            "nome": "Projeto Integrado - Software",
+            "creditos": 2
+        },
+        {
+            "periodo": 2,
+            "codigo": "EMP1320",
+            "nome": "Criação de Oportunidade",
+            "creditos": 2
+        },
+        {
+            "periodo": 2,
+            "codigo": "INF1037",
+            "nome": "Programação em C",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "MAT4161",
+            "nome": "Cálculo a uma Variável",
+            "creditos": 6
+        },
+        {
+            "periodo": 2,
+            "codigo": "FIS4001",
+            "nome": "Física I",
+            "creditos": 5
+        },
+        {
+            "periodo": 2,
+            "codigo": "MAT4200",
+            "nome": "Álgebra Linear I",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "INF1012",
+            "nome": "Modelagem de Dados",
+            "creditos": 2
+        },
+        {
+            "periodo": 2,
+            "codigo": "INF1009",
+            "nome": "Lógica para computação",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "ENG0425",
+            "nome": "Optativas de Fundamentos à Eletrônica",
+            "creditos": 2
+        },
+        {
+            "periodo": 3,
+            "codigo": "ENG4033",
+            "nome": "Projeto Programação de Microcontroladores",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "ENG4420",
+            "nome": "Circuitos Elétricos e Eletrônicos I",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "MAT4162",
+            "nome": "Cálculo a Várias Variáveis I",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "FIS4002",
+            "nome": "Física II",
+            "creditos": 5
+        },
+        {
+            "periodo": 3,
+            "codigo": "MAT4202",
+            "nome": "Álgebra Linear II",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "INF1383",
+            "nome": "Banco de Dados",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "ENG4007",
+            "nome": "Introdução à Mecânica dos Sólidos",
+            "creditos": 2
+        },
+        {
+            "periodo": 4,
+            "codigo": "ENG4040",
+            "nome": "Projeto Integrado - Ciência de Dados",
+            "creditos": 3
+        },
+        {
+            "periodo": 4,
+            "codigo": "ENG4502",
+            "nome": "Introdução à Ciência de Dados",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "ENG4501",
+            "nome": "Probabilidade e Estatística Computacional",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "ENG4402",
+            "nome": "Engenharia de Dados",
+            "creditos": 2
+        },
+        {
+            "periodo": 4,
+            "codigo": "MAT4174",
+            "nome": "Equações Diferenciais, Sinais e Sistemas",
+            "creditos": 6
+        },
+        {
+            "periodo": 4,
+            "codigo": "INF1010",
+            "nome": "Estruturas de Dados Avançadas",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "INF1018",
+            "nome": "Software Básico",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "ENG4011",
+            "nome": "Fenômenos de Transporte I",
+            "creditos": 2
+        },
+        {
+            "periodo": 5,
+            "codigo": "ENG0434",
+            "nome": "Optativas de Eletrônica Digital",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "ENG0382",
+            "nome": "Optativas de Programação Modular",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "ENG4051",
+            "nome": "Projeto Internet das Coisas",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "ENG4421",
+            "nome": "Circuitos Elétricos e Eletrônicos II",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "MAT1320",
+            "nome": "Introdução Matemática Discreta",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "FIS4003",
+            "nome": "Física III",
+            "creditos": 6
+        },
+        {
+            "periodo": 6,
+            "codigo": "ENG4061",
+            "nome": "Projeto Robótica",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "ENG4448",
+            "nome": "Computação Digital",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "INF1022",
+            "nome": "Analisadores Léxicos e Sintáticos",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "INF1631",
+            "nome": "Estruturas Discretas",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "INF1636",
+            "nome": "Programação Orientada a Objetos",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "INF1316",
+            "nome": "Sistemas Operacionais",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "CRE0712",
+            "nome": "Optativas de Cristianismo",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "ENG4405",
+            "nome": "Materiais para Eletrônica e Computação",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "INF1721",
+            "nome": "Análise de Algoritmos",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "ENG4451",
+            "nome": "Arquitetura de Computadores",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "INF1643",
+            "nome": "Redes de Comunicação de Dados",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "INF1027",
+            "nome": "Teste e Medição de Software",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "ENG0383",
+            "nome": "Optativas de Engenharia de Software",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "CRE1241",
+            "nome": "Ética Cristã",
+            "creditos": 2
+        },
+        {
+            "periodo": 8,
+            "codigo": "ENG4030",
+            "nome": "Projeto Integrado - Empreendedorismo",
+            "creditos": 3
+        },
+        {
+            "periodo": 8,
+            "codigo": "EMP1330",
+            "nome": "Mentalidade Empreendedora",
+            "creditos": 2
+        },
+        {
+            "periodo": 8,
+            "codigo": "ENG0558",
+            "nome": "OPT. de Administração e Economia para ENG.",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "INF0312",
+            "nome": "Optativas de Programação Avançada para Engenharia",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "INF0303",
+            "nome": "Optativas de Inteligência Artificial",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "INF0305",
+            "nome": "Optativas de Computação Científica",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "JUR0205",
+            "nome": "Optativas de Direito para CTC",
+            "creditos": 2
+        },
+        {
+            "periodo": 9,
+            "codigo": "ENG4134",
+            "nome": "Projeto de Graduação em Engenharia da Computação I",
+            "creditos": 2
+        },
+        {
+            "periodo": 9,
+            "codigo": "ELL0900",
+            "nome": "Eletivas Livres-Dentro/Fora Departamento",
+            "creditos": 4
+        },
+        {
+            "periodo": 9,
+            "codigo": "ELO0900",
+            "nome": "Eletivas de Orientação",
+            "creditos": 4
+        },
+        {
+            "periodo": 9,
+            "codigo": "FIL0300",
+            "nome": "Optativas de Filosofia - CB/CTC",
+            "creditos": 4
+        },
+        {
+            "periodo": 9,
+            "codigo": "INF1014",
+            "nome": "Seminários",
+            "creditos": 1
+        },
+        {
+            "periodo": 9,
+            "codigo": "CRE1275",
+            "nome": "Ética Socioambiental e Direitos Humanos",
+            "creditos": 2
+        },
+        {
+            "periodo": 10,
+            "codigo": "ENG4135",
+            "nome": "Projeto de Graduação em Engenharia da Computação II",
+            "creditos": 2
+        },
+        {
+            "periodo": 10,
+            "codigo": "ENG4153",
+            "nome": "Estágio Supervisionado em Engenharia da Computação",
+            "creditos": 1
+        },
+        {
+            "periodo": 10,
+            "codigo": "ELL0900",
+            "nome": "Eletivas Livres-Dentro/Fora Departamento",
+            "creditos": 2
+        },
+        {
+            "periodo": 10,
+            "codigo": "ELO0900",
+            "nome": "Eletivas de Orientação",
+            "creditos": 4
+        },
+        {
+            "periodo": 10,
+            "codigo": "ACP0900",
+            "nome": "Atividades Complementares",
+            "creditos": 10
+        }
+    ]
 }

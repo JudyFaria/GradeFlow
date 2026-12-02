@@ -32,7 +32,7 @@ Entidades e objetos de valor imutáveis (`@dataclass(frozen=True)`), validados n
 |--------|-----------|-------------------|
 | `CodigoCurricular` (base) | `codigo` | formato `AAA9999` (R1, D6) |
 | `CodigoNormal` | `codigo_disciplina` | exatamente uma disciplina, com código válido (CA12) |
-| `CodigoOptativo` | `opcoes`, `nome`, `creditos` | ≥ 1 opção válida, sem repetição, na ordem informada (CA13); `creditos` ≥ 0 ou ausente; `creditos_contabilizados` = `creditos or 0` |
+| `CodigoOptativo` | `opcoes`, `nome`, `creditos` | opções válidas (vazio só até a coleta trazê-las), sem repetição, na ordem informada (CA13); `creditos` ≥ 0 ou ausente; `creditos_contabilizados` = `creditos or 0` |
 | `CodigoEletivo` | `tipo_eletiva: TipoEletiva`, `creditos_minimos` | tipo obrigatório (livre ou orientação) e total > 0 (CA14, D8, D9); `creditos_faltantes(disciplinas)` = `max(0, creditos_minimos − Σ creditos_contabilizados)` (CA14b) |
 | `TipoEletiva` (Enum) | `LIVRE`, `ORIENTACAO` | lista fechada (D9) |
 

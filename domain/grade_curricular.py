@@ -5,7 +5,7 @@ regras que cruzam períodos (número e código únicos) são da raiz.
 """
 from dataclasses import dataclass
 
-from domain.codigo_curricular import CodigoCurricular
+from domain.codigo_curricular import CodigoCurricular, CodigoNormal
 from domain.erros import DadoCurricularInvalido
 
 LIMITE_DE_CREDITOS_POR_PERIODO = 30
@@ -31,8 +31,10 @@ class Periodo:
             raise DadoCurricularInvalido(
                 f"Período {self.numero}: precisa de ao menos um código "
                 f"curricular.")
-        _recusar_repetidos([c.codigo for c in codigos],
-                           f"Período {self.numero}")
+        # Optativo e eletivo são posições e podem se repetir no período.
+        _recusar_repetidos(
+            [c.codigo for c in codigos if isinstance(c, CodigoNormal)],
+            f"Período {self.numero}")
         object.__setattr__(self, "codigos", codigos)
 
 
@@ -54,8 +56,11 @@ class GradeCurricular:
                 raise DadoCurricularInvalido(
                     f"Grade do curso {self.codigo_curso}: período {numero} "
                     f"repetido.")
+        # Optativo e eletivo são posições da grade e podem se repetir
+        # entre períodos (ex.: ELO0900 nos períodos 6 e 8); o normal, não.
         _recusar_repetidos(
-            [c.codigo for p in periodos for c in p.codigos],
+            [c.codigo for p in periodos for c in p.codigos
+             if isinstance(c, CodigoNormal)],
             f"Grade do curso {self.codigo_curso}")
         object.__setattr__(self, "periodos", periodos)
 

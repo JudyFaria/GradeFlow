@@ -1,7 +1,7 @@
 # 10: Carga de STATUS
 
 Status: ready-for-agent
-Blocked by: 03, 07, 08
+Blocked by: 03, 07, 08, 12
 
 Requisitos: RF-44, RF-47, RNF-17; spec 006 (STATUS).
 Spec: `spec.md` desta pasta.
