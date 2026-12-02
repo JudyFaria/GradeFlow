@@ -14,6 +14,7 @@ from types import SimpleNamespace
 import pytest
 
 from infra import carregar
+from domain.codigo_curricular import TipoDeCodigo
 from domain.disciplina import Disciplina
 from infra.carregar import ErroDeCarga
 from infra.leitura_do_catalogo import Anomalias, DadosLidos, DisciplinaLida
@@ -176,7 +177,7 @@ def test_codigo_da_grade_sem_dados_no_catalogo_fica_fora_e_entra_no_relatorio(
     assert _consulta(banco, "select count(*) from codigo "
                             "where codigo = 'ZZZ9999'") == [(0,)]
     assert ("ciencia_computacao", "ZZZ9999") in (
-        relatorio.anomalias.codigos_da_grade_fora_do_catalogo)
+        relatorio.anomalias.da_montagem.codigos_fora_do_catalogo)
     assert "ZZZ9999" in relatorio.texto()
 
 
@@ -192,7 +193,7 @@ def test_opcao_de_optativa_fora_do_catalogo_fica_fora_e_entra_no_relatorio(
 
     assert _consulta(banco, "select count(*) from optativa_disciplina") == [
         (1,)]
-    anomalias = relatorio.anomalias
+    anomalias = relatorio.anomalias.da_montagem
     assert ("AAA0003", "QQQ0001") in anomalias.opcoes_fora_do_catalogo
 
 
@@ -224,8 +225,28 @@ def test_codigo_de_nome_optativas_sem_grupo_coletado_vira_optativo_sem_opcoes(
                "(select count(*) from optativa_disciplina) "
                "from codigo k where k.codigo = 'DDD0001'") == [
         ("optativo", "Optativas de Programação Modular", 4, 0)]
-    assert "DDD0001" in relatorio.anomalias.optativos_sem_opcoes
+    assert ("ciencia_computacao", "DDD0001") in (
+        relatorio.anomalias.da_montagem.optativos_sem_opcoes)
     assert "DDD0001" in relatorio.texto()
+
+
+@precisa_de_banco
+def test_disciplina_sem_nome_no_catalogo_usa_o_nome_da_linha_da_grade(
+        banco, dados):
+    catalogo = json.loads((dados / "catalogo.json").read_text("utf-8"))
+    catalogo["CCC0001"]["nome"] = ""
+    _escrever(dados, catalogo, {"ciencia_computacao": (2026, {
+        "AAA0001": 1, "CCC0001": 2})})
+    _so_a_grade_de_cc(dados)
+    _com_linhas(dados, "ciencia_computacao", [
+        (1, "AAA0001", "Cálculo 1", 6), (2, "CCC0001", "Nome da grade", 3)])
+
+    relatorio = carregar.carregar(banco, dados)
+
+    assert _consulta(banco, "select nome from disciplina "
+                            "where codigo = 'CCC0001'") == [
+        ("Nome da grade",)]
+    assert relatorio.anomalias.disciplinas_sem_nome == []
 
 
 @precisa_de_banco
@@ -233,9 +254,9 @@ def test_relatorio_traz_as_contagens(banco, dados):
     relatorio = carregar.carregar(banco, dados)
 
     texto = relatorio.texto()
-    assert (relatorio.cursos, relatorio.grades, relatorio.disciplinas,
-            relatorio.codigos_normais, relatorio.codigos_optativos) == (
-        2, 2, 6, 3, 1)
+    assert (relatorio.cursos, relatorio.grades,
+            relatorio.disciplinas) == (2, 2, 6)
+    assert [relatorio.codigos_por_tipo[t] for t in TipoDeCodigo] == [3, 1, 0]
     assert "Cursos: 2" in texto and "Disciplinas: 6" in texto
 
 
@@ -373,6 +394,20 @@ def test_opcao_de_optativa_sem_codigo_aponta_o_campo_e_o_catalogo(dados):
     assert "'codigo'" in str(erro.value)
 
 
+def test_opcao_sem_codigo_no_catalogo_aborta_mesmo_fora_de_qualquer_grade(
+        dados):
+    """O catálogo é validado inteiro: erro de coleta não passa em silêncio."""
+    catalogo = json.loads((dados / "catalogo.json").read_text("utf-8"))
+    catalogo["CCC0001"] = _disc("Fora da grade", 3, grupo=["BBB0001"])
+    catalogo["CCC0001"]["grupo_disciplinas"] = [{"nome": "sem código"}]
+    _escrever(dados, catalogo, {"ciencia_computacao": (2026, {"AAA0001": 1})})
+
+    with pytest.raises(ErroDeCarga) as erro:
+        carregar.ler_dados(dados)
+
+    assert "catalogo.json" in str(erro.value) and "'codigo'" in str(erro.value)
+
+
 def test_erro_de_gravacao_traz_a_causa_sem_senha_nem_orientacao_enganosa():
     """O erro do driver pode citar a senha; a mensagem não pode."""
     class Falso:
@@ -432,7 +467,7 @@ def test_codigos_el_viram_eletivos_com_creditos_da_linha_e_tipo_pelo_codigo(
         (7, "ELO0900", "eletivo", "orientacao", 8),
         (8, "ELD0900", "eletivo", "livre", 8)]
     assert _consulta(banco, "select count(*) from normal") == [(1,)]
-    assert relatorio.codigos_eletivos == 4
+    assert relatorio.codigos_por_tipo[TipoDeCodigo.ELETIVO] == 4
 
 
 @precisa_de_banco
@@ -473,7 +508,7 @@ def test_eletivo_sem_creditos_na_grade_fica_fora_e_entra_no_relatorio(
     assert _consulta(banco, "select codigo from codigo order by 1") == [
         ("AAA0001",)]
     assert ("ciencia_computacao", "ELL0900") in (
-        relatorio.anomalias.eletivos_sem_creditos)
+        relatorio.anomalias.da_montagem.eletivos_sem_creditos)
     assert "ELL0900" in relatorio.texto()
 
 
@@ -490,7 +525,7 @@ def test_grade_antiga_sem_linhas_so_carrega_eletivo_se_houver_creditos(
     assert _consulta(banco, "select count(*) from conjunto_eletivas") == [
         (0,)]
     assert ("ciencia_computacao", "ELO0900") in (
-        relatorio.anomalias.eletivos_sem_creditos)
+        relatorio.anomalias.da_montagem.eletivos_sem_creditos)
 
 
 @precisa_de_banco
@@ -604,6 +639,38 @@ def _rodar(url, diretorio):
         capture_output=True, text=True, encoding="utf-8")
 
 
+def _contagem_independente_dos_arquivos():
+    """(normais, optativos, eletivos) por curso, contados nos JSONs.
+
+    Regras reescritas aqui de propósito, sem usar o código da carga: código
+    `EL?` é eletivo (se tiver créditos na linha); código fora do catálogo
+    sai; optativo tem conjunto no catálogo ou nome "Optativ…"; normal
+    repetido conta uma vez.
+    """
+    raiz = carregar.DIRETORIO_DADOS
+    catalogo = json.loads((raiz / "catalogo.json").read_text("utf-8"))
+    contagens = {}
+    for arquivo in sorted((raiz / "grades").glob("*.json")):
+        grade = json.loads(arquivo.read_text("utf-8"))
+        normais, optativos, eletivos = set(), 0, 0
+        for linha in grade["linhas"]:  # as grades versionadas têm linhas
+            codigo = linha["codigo"]
+            if codigo.startswith("EL"):
+                eletivos += 1 if (linha["creditos"] or 0) > 0 else 0
+            elif codigo not in catalogo:
+                continue
+            else:
+                nome = (catalogo[codigo]["nome"].strip()
+                        or linha["nome"] or "")
+                if (catalogo[codigo]["grupo_disciplinas"]
+                        or nome.upper().startswith("OPTATIV")):
+                    optativos += 1
+                else:
+                    normais.add(codigo)
+        contagens[arquivo.stem] = (len(normais), optativos, eletivos)
+    return contagens
+
+
 @precisa_de_banco
 def test_dados_reais_versionados_batem_com_os_arquivos(banco):
     relatorio = carregar.carregar(banco, carregar.DIRETORIO_DADOS)
@@ -618,10 +685,8 @@ def test_dados_reais_versionados_batem_com_os_arquivos(banco):
         "from codigo k join periodo p on p.id = k.id_periodo "
         "join grade_curricular g on g.id = p.id_grade "
         "join curso c on c.id = g.id_curso group by 1 order by 1")
-    # (normais, optativos, eletivos) contados à mão nas páginas dos cursos.
-    assert por_grade == [
-        ("ciencia_computacao", 39, 8, 5), ("direito", 72, 4, 1),
-        ("economia", 32, 6, 2), ("eng_computacao", 54, 11, 4)]
+    assert {curso: (n, o, e) for curso, n, o, e in por_grade} == (
+        _contagem_independente_dos_arquivos())
     assert _consulta(
         banco, "select c.codigo, p.numero, k.codigo, e.tipo, "
                "e.creditos_minimos from conjunto_eletivas e "
@@ -635,7 +700,8 @@ def test_dados_reais_versionados_batem_com_os_arquivos(banco):
         ("ciencia_computacao", 7, "ELO0900", "orientacao", 8),
         ("ciencia_computacao", 8, "ELL0900", "livre", 4),
         ("ciencia_computacao", 8, "ELO0900", "orientacao", 4)]
-    assert sorted(relatorio.anomalias.codigos_da_grade_fora_do_catalogo) == [
+    anomalias = relatorio.anomalias.da_montagem
+    assert sorted(anomalias.codigos_fora_do_catalogo) == [
         ("ciencia_computacao", "INF0308"), ("economia", "HIS1641")]
     assert _consulta(
         banco, "select p.numero, k.tipo from codigo k "

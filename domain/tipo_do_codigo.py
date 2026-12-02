@@ -1,17 +1,21 @@
-"""Tipo do código curricular de uma grade (spec 006, ticket 08; RN-05, RN-15).
+"""Classificação do código curricular de uma grade (spec 006, 08 e 12).
 
 A PUC não informa o tipo: ele se reconhece pelo código e pelo nome que a
-grade dá a ele.
+grade ou o catálogo dão a ele (RN-05, RN-15).
 - eletivo: código `ELO` (orientação), `ELL` (livre) ou `ELD` (departamento,
   tratado como livre);
 - optativo: tem conjunto de opções coletado, ou o nome começa com "Optativ"
   (conjunto ainda não coletado);
 - normal: os demais.
 """
-from enum import Enum
+from dataclasses import dataclass
 
-from domain.codigo_academico import CodigoAcademico
-from domain.codigo_curricular import TipoEletiva
+from domain.codigo_curricular import TipoDeCodigo, TipoEletiva
+from domain.linha_da_grade import (
+    EntradaDoCatalogo,
+    LinhaDaGrade,
+    nome_do_codigo,
+)
 
 _ELETIVAS_PELO_PREFIXO = {
     "ELO": TipoEletiva.ORIENTACAO,
@@ -20,26 +24,21 @@ _ELETIVAS_PELO_PREFIXO = {
 _PREFIXO_DE_NOME_OPTATIVO = "OPTATIV"
 
 
-class TipoDeCodigo(Enum):
-    NORMAL = "normal"
-    OPTATIVO = "optativo"
-    ELETIVO = "eletivo"
+@dataclass(frozen=True)
+class Classificacao:
+    """Tipo do código, tipo de eletiva (só no eletivo) e o nome que vale."""
+    tipo: TipoDeCodigo
+    tipo_eletiva: TipoEletiva | None = None
+    nome: str | None = None
 
 
-def tipo_de_eletiva(codigo: str) -> TipoEletiva | None:
-    """Livre ou de orientação, se o código é de eletiva; senão `None`."""
-    return _ELETIVAS_PELO_PREFIXO.get(
-        CodigoAcademico(codigo, "Código curricular")[:3])
-
-
-def tipo_do_codigo(codigo: str, nome: str | None,
-                   tem_opcoes: bool) -> TipoDeCodigo:
-    if tipo_de_eletiva(codigo) is not None:
-        return TipoDeCodigo.ELETIVO
-    if tem_opcoes or _nome_de_optativo(nome):
-        return TipoDeCodigo.OPTATIVO
-    return TipoDeCodigo.NORMAL
-
-
-def _nome_de_optativo(nome: str | None) -> bool:
-    return bool(nome) and nome.upper().startswith(_PREFIXO_DE_NOME_OPTATIVO)
+def classificar_codigo(linha: LinhaDaGrade,
+                       entrada: EntradaDoCatalogo | None) -> Classificacao:
+    nome = nome_do_codigo(linha, entrada)
+    eletiva = _ELETIVAS_PELO_PREFIXO.get(linha.codigo[:3])
+    if eletiva is not None:
+        return Classificacao(TipoDeCodigo.ELETIVO, eletiva, nome)
+    if (entrada and entrada.opcoes) or (
+            nome and nome.upper().startswith(_PREFIXO_DE_NOME_OPTATIVO)):
+        return Classificacao(TipoDeCodigo.OPTATIVO, None, nome)
+    return Classificacao(TipoDeCodigo.NORMAL, None, nome)

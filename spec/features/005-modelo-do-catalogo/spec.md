@@ -59,12 +59,12 @@ Não há ator final (Aluno ou Coordenação) nem tela nesta feature. Os benefici
 - RN-05 (SRS): código normal = uma disciplina; optativo = uma ou mais disciplinas que podem satisfazê-lo; eletivo = quantidade determinada de créditos.
 - RN-06 (SRS, alterada pelo TO-DO 0.1): o limite de créditos é atributo do período e vale 30 para todo aluno e toda grade (D5). O bloqueio de movimentação acima do limite (`> 30`) é do agregado `Plano` (TO-DO seção 4), não desta feature.
 - RNF-17 (SRS): grades, disciplinas e o limite de créditos do período ficam no banco, nunca no código; esta feature cria as tabelas, não os dados.
-- R1: código de disciplina segue `^[A-Z]{3}\d{4}$` (TO-DO 2.1, **[P]**). Códigos curriculares normais, optativos e eletivos seguem o mesmo formato (D6; os 14 slots do protótipo, como `INF0308`, já seguem).
+- R1: código de disciplina segue `^[A-Z]{3}\d{4}$` (TO-DO 2.1, **[P]**). Códigos curriculares normais, optativos e eletivos seguem o mesmo formato (D6; os 14 códigos optativos do protótipo, como `INF0308`, já seguem).
 - R2: créditos de disciplina podem ser ausentes e contam como 0 no limite do período (§3.3 item 5, **[P]**).
 - R3: nomes ficam como vierem, sem normalizar caixa ou acento (§3.3 item 4, **[P]**).
 - R4: pré-requisitos são grupos alternativos (OU) de itens exigidos juntos (E) (§4.1, **[P]**; TO-DO 0.1). Item tem tipo `disciplina`, `creditos_minimos`, `nivel` ou `texto` (§3.3 item 1, **[N]**). Só o tipo `disciplina` bloqueia; os demais só são exibidos (AGENTS.md; TO-DO 0.1).
 - R5: co-requisitos sem repetição (§3.3 item 3). A simetria é garantida na tabela de co-requisitos (TO-DO 2.2).
-- R6: o slot de optativa do protótipo (`grupo_disciplinas` não vazio) é um código curricular optativo, não uma disciplina do catálogo; suas opções são as disciplinas do conjunto de optativas (decisão D1). O comportamento do slot no grafo (cartão com o código do slot e o nome da opção escolhida, §5.5) é do agregado `Plano`.
+- R6: o código de optativa do protótipo (`grupo_disciplinas` não vazio) é um código curricular optativo, não uma disciplina do catálogo; suas opções são as disciplinas do conjunto de optativas (decisão D1). O comportamento do código optativo no grafo (cartão com o código curricular e o nome da opção escolhida, §5.5) é do agregado `Plano`.
 - R7: os limites máximos de créditos contabilizados por tipo de eletiva (RN-15, RF-26, alteradas pelo TO-DO 0.1: 8 de livre e 16 de orientação; D10), a busca e a inclusão de disciplinas eletivas pelo aluno e a marca de orientação de cada disciplina adicionada são do planejamento (feature de eletivas), não desta feature. Aqui o grupo eletivo só guarda o próprio tipo e sabe calcular quanto falta dado o que foi adicionado (CA14b).
 
 ## Fora do escopo
@@ -80,11 +80,11 @@ Não há ator final (Aluno ou Coordenação) nem tela nesta feature. Os benefici
 
 - Nenhuma que bloqueie esta feature.
 - Para a carga (TO-DO 2.3, não esta feature): o scraper da grade (§3.4) captura, por curso, se o código é optativo ou eletivo e, no eletivo, o código do grupo e o total de créditos.
-- Para a feature de eletivas (não esta): a tabela `ELETIVA_DISCIPLINA` (SRS, com o indicador de orientação) é criada aqui, vazia, mas falta definir o que ela guarda, já que as disciplinas eletivas são inseridas pelo aluno: as disciplinas que cada aluno adicionou (exigiria vínculo com o aluno ou o planejamento) ou as aprovadas pelo coordenador como orientação. Como o scraper não será portado agora (TO-DO 0.1), a 2.3 precisa decidir como gravar os 14 slots do protótipo enquanto isso.
+- Para a feature de eletivas (não esta): a tabela `ELETIVA_DISCIPLINA` (SRS, com o indicador de orientação) é criada aqui, vazia, mas falta definir o que ela guarda, já que as disciplinas eletivas são inseridas pelo aluno: as disciplinas que cada aluno adicionou (exigiria vínculo com o aluno ou o planejamento) ou as aprovadas pelo coordenador como orientação. Como o scraper não será portado agora (TO-DO 0.1), a 2.3 precisa decidir como gravar os 14 códigos optativos do protótipo enquanto isso.
 
 ## Decisões
 
-- D1 (resolvida, pelo usuário): `Disciplina` (catálogo) e `CodigoCurricular` (normal/optativo/eletivo, com as opções) são entidades separadas, espelhando o SRS; o comportamento do slot no grafo continua o do protótipo.
+- D1 (resolvida, pelo usuário): `Disciplina` (catálogo) e `CodigoCurricular` (normal/optativo/eletivo, com as opções) são entidades separadas, espelhando o SRS; o comportamento do código optativo no grafo continua o do protótipo.
 - D2 (resolvida, pelo usuário): escopo = domínio + migração SQL das tabelas da estrutura curricular e de `DISCIPLINA`; sem repositório nem caso de uso.
 - D3 (resolvida, pelo usuário): o atributo "créditos" de `PERIODO` (SRS) guarda o limite máximo de créditos do período, padrão 30.
 - D4: `CURSO` e `GRADE_CURRICULAR` entram nesta migração porque `PERIODO` depende delas; só com as colunas do SRS (curso: código e nome; grade: ano de vigência).

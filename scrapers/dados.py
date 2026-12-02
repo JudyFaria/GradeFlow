@@ -4,9 +4,8 @@ import os
 import tempfile
 from pathlib import Path
 
+from caminhos import DIRETORIO_DADOS
 from scrapers.erros import ErroDeColeta
-
-DIRETORIO_DADOS = Path(__file__).resolve().parents[1] / "dados"
 
 NOME_FILA = "fila_scraping.json"
 NOME_CATALOGO = "catalogo.json"

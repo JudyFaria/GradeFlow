@@ -193,3 +193,48 @@ def test_banco_recusa_o_mesmo_codigo_com_a_mesma_ordem_no_periodo_8(banco):
 
     _recusa(banco, "insert into codigo (id_periodo, codigo, tipo) "
                    "values (%s, 'ELL0900', 'eletivo')", (id_periodo,))
+
+
+@precisa_de_banco
+def test_migracao_da_ordem_nao_depende_do_nome_da_restricao_e_preserva_dados(
+        schema_vazio, tmp_path):
+    """Banco já migrado até a 0005, com a restrição de outro nome."""
+    import shutil
+
+    import psycopg
+    for arquivo in migrar.listar_migracoes(migrar.PASTA_MIGRACOES):
+        if arquivo.name < "0006":
+            shutil.copy(arquivo, tmp_path / arquivo.name)
+    with psycopg.connect(schema_vazio.url_da_sessao) as conexao:
+        migrar.aplicar_pendentes(conexao, tmp_path)
+        conexao.execute(
+            "alter table codigo rename constraint "
+            "codigo_id_periodo_codigo_key to restricao_com_outro_nome")
+        id_periodo = _periodo_8(conexao)
+        conexao.execute(
+            "insert into codigo (id_periodo, codigo, tipo) "
+            "values (%s, 'ELL0900', 'eletivo')", (id_periodo,))
+        conexao.commit()
+
+        migrar.aplicar_pendentes(conexao)
+        conexao.execute(
+            "insert into codigo (id_periodo, codigo, tipo, ordem) "
+            "values (%s, 'ELL0900', 'eletivo', 2)", (id_periodo,))
+
+        assert conexao.execute(
+            "select ordem from codigo order by ordem").fetchall() == [
+            (1,), (2,)]
+
+
+@precisa_de_banco
+def test_banco_vazio_so_tem_a_unicidade_por_periodo_codigo_e_ordem(banco):
+    restricoes = banco.execute(
+        "select c.conname, (select array_agg(a.attname::text "
+        "order by a.attname) from pg_attribute a "
+        "where a.attrelid = c.conrelid and a.attnum = any (c.conkey)) "
+        "from pg_constraint c "
+        "where c.conrelid = 'codigo'::regclass and c.contype = 'u'"
+    ).fetchall()
+
+    assert restricoes == [
+        ("codigo_posicao_unica", ["codigo", "id_periodo", "ordem"])]

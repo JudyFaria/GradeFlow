@@ -95,3 +95,19 @@ def test_aceita_optativo_e_eletivo_repetidos_no_mesmo_periodo():
     periodo = Periodo(8, [eletivo, eletivo, optativo, optativo])
 
     assert len(periodo.codigos) == 4
+
+
+class _NormalRepetivel(CodigoNormal):
+    pode_repetir = True
+
+
+def test_periodo_e_grade_perguntam_ao_codigo_se_ele_pode_se_repetir():
+    """A regra de repetição é do código, não de quem o contém."""
+    repetivel = _NormalRepetivel("INF1007", "INF1007")
+
+    periodo = Periodo(1, [repetivel, repetivel])
+    grade = GradeCurricular("CC", 2024, [
+        Periodo(1, [repetivel]), Periodo(2, [repetivel])])
+
+    assert len(periodo.codigos) == 2
+    assert len(grade.periodos) == 2

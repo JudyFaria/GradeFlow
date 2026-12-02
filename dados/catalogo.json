@@ -711,20 +711,20 @@
         "creditos": 2
     },
     "ENG0382": {
-        "nome": "Optativas de Programação Modular",
+        "nome": "",
         "ementa": null,
         "pre_requisitos": [],
         "co_requisitos": [],
         "grupo_disciplinas": [],
-        "creditos": 4
+        "creditos": 0
     },
     "ENG0383": {
-        "nome": "Optativas de Engenharia de Software",
+        "nome": "",
         "ementa": null,
         "pre_requisitos": [],
         "co_requisitos": [],
         "grupo_disciplinas": [],
-        "creditos": 4
+        "creditos": 0
     },
     "ENG0425": {
         "nome": "OPTATIVAS DE FUNDAMENTOS À ELETRÔNICA DIGITAL",

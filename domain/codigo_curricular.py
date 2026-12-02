@@ -9,10 +9,17 @@ Cada tipo de código carrega só os dados e as regras que lhe pertencem:
 from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import Enum
+from typing import ClassVar
 
 from domain.codigo_academico import CodigoAcademico
 from domain.disciplina import Disciplina
 from domain.erros import DadoCurricularInvalido
+
+
+class TipoDeCodigo(Enum):
+    NORMAL = "normal"
+    OPTATIVO = "optativo"
+    ELETIVO = "eletivo"
 
 
 class TipoEletiva(Enum):
@@ -25,6 +32,11 @@ class CodigoCurricular:
     """Base dos códigos curriculares; use um dos tipos concretos."""
     codigo: CodigoAcademico
 
+    # Só a disciplina normal é única na grade; optativo e eletivo são
+    # posições e podem se repetir (no período ou entre períodos).
+    pode_repetir: ClassVar[bool] = False
+    tipo: ClassVar[TipoDeCodigo]
+
     def __post_init__(self):
         object.__setattr__(
             self, "codigo", CodigoAcademico(self.codigo, "Código curricular"))
@@ -33,6 +45,7 @@ class CodigoCurricular:
 @dataclass(frozen=True)
 class CodigoNormal(CodigoCurricular):
     codigo_disciplina: CodigoAcademico
+    tipo: ClassVar[TipoDeCodigo] = TipoDeCodigo.NORMAL
 
     def __post_init__(self):
         super().__post_init__()
@@ -49,6 +62,8 @@ class CodigoOptativo(CodigoCurricular):
     opcoes: tuple[CodigoAcademico, ...]
     nome: str | None = None
     creditos: int | None = None
+    pode_repetir: ClassVar[bool] = True
+    tipo: ClassVar[TipoDeCodigo] = TipoDeCodigo.OPTATIVO
 
     def __post_init__(self):
         super().__post_init__()
@@ -76,6 +91,8 @@ class CodigoOptativo(CodigoCurricular):
 class CodigoEletivo(CodigoCurricular):
     tipo_eletiva: TipoEletiva
     creditos_minimos: int
+    pode_repetir: ClassVar[bool] = True
+    tipo: ClassVar[TipoDeCodigo] = TipoDeCodigo.ELETIVO
 
     def __post_init__(self):
         super().__post_init__()

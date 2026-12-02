@@ -132,3 +132,16 @@ def test_tipos_de_codigo_nao_carregam_dados_de_outro_tipo():
     assert "opcoes" not in campos[CodigoNormal] | campos[CodigoEletivo]
     assert "codigo_disciplina" not in (
         campos[CodigoOptativo] | campos[CodigoEletivo])
+
+
+def test_so_o_codigo_normal_nao_pode_se_repetir_na_grade():
+    assert CodigoNormal.pode_repetir is False
+    assert CodigoOptativo.pode_repetir is True
+    assert CodigoEletivo.pode_repetir is True
+
+
+def test_cada_tipo_de_codigo_informa_o_seu_tipo():
+    from domain.codigo_curricular import TipoDeCodigo
+    assert CodigoNormal.tipo is TipoDeCodigo.NORMAL
+    assert CodigoOptativo.tipo is TipoDeCodigo.OPTATIVO
+    assert CodigoEletivo.tipo is TipoDeCodigo.ELETIVO

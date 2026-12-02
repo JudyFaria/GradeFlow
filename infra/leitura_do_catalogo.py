@@ -1,22 +1,18 @@
-"""Leitura do diretório de dados e montagem das entidades do domínio.
+"""Leitura do diretório de dados: JSON -> entidades do domínio.
 
-Lê `catalogo.json`, `cursos.json` (opcional) e `grades/*.json` e monta as
-entidades da spec 005 antes de qualquer gravação (spec 006, ticket 08), de
-modo que as validações do domínio valem também na carga. Dado recusado pelo
-domínio sobe como `DadoCurricularInvalido`.
+Lê `catalogo.json`, `cursos.json` (opcional) e `grades/*.json`, converte em
+dados simples e entrega à montagem do domínio (`domain.montagem_da_grade`),
+antes de qualquer gravação (spec 006, tickets 08 e 12). Dado recusado pelo
+domínio sobe como `ErroDeDominio`; arquivo ilegível, como `DadosIlegiveis`.
 """
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from domain.codigo_curricular import (
-    CodigoEletivo,
-    CodigoNormal,
-    CodigoOptativo,
-)
 from domain.disciplina import Disciplina
-from domain.grade_curricular import GradeCurricular, Periodo
-from domain.tipo_do_codigo import TipoDeCodigo, tipo_de_eletiva, tipo_do_codigo
+from domain.grade_curricular import GradeCurricular
+from domain.linha_da_grade import EntradaDoCatalogo, LinhaDaGrade
+from domain.montagem_da_grade import AnomaliasDaGrade, montar_grade
 
 NOME_CATALOGO = "catalogo.json"
 NOME_CURSOS = "cursos.json"
@@ -24,20 +20,15 @@ PASTA_GRADES = "grades"
 
 
 class DadosIlegiveis(Exception):
-    """Arquivo ausente ou que não é JSON válido."""
+    """Arquivo ausente, que não é JSON válido ou fora do formato."""
 
 
 @dataclass
 class Anomalias:
+    """As da montagem das grades mais as da leitura dos arquivos."""
+    da_montagem: AnomaliasDaGrade = field(default_factory=AnomaliasDaGrade)
     cursos_sem_nome: list[str] = field(default_factory=list)
     disciplinas_sem_nome: list[str] = field(default_factory=list)
-    codigos_da_grade_fora_do_catalogo: list[tuple[str, str]] = field(
-        default_factory=list)
-    opcoes_fora_do_catalogo: list[tuple[str, str]] = field(
-        default_factory=list)
-    optativos_sem_opcoes: list[str] = field(default_factory=list)
-    eletivos_sem_creditos: list[tuple[str, str]] = field(
-        default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -47,7 +38,7 @@ class DisciplinaLida:
 
 
 @dataclass(frozen=True)
-class GradeLida:
+class CursoLido:
     curso: str
     nome_do_curso: str
     grade: GradeCurricular
@@ -56,8 +47,15 @@ class GradeLida:
 @dataclass(frozen=True)
 class DadosLidos:
     disciplinas: tuple[DisciplinaLida, ...]
-    grades: tuple[GradeLida, ...]
+    grades: tuple[CursoLido, ...]
     anomalias: Anomalias
+
+
+@dataclass(frozen=True)
+class _GradeBruta:
+    curso: str
+    vigencia: int
+    linhas: tuple[LinhaDaGrade, ...]
 
 
 def nome_legivel(identificador: str) -> str:
@@ -67,17 +65,21 @@ def nome_legivel(identificador: str) -> str:
 
 def ler(diretorio: Path) -> DadosLidos:
     diretorio = Path(diretorio)
-    anomalias = Anomalias()
-    catalogo = _ler_json(diretorio / NOME_CATALOGO, obrigatorio=True)
+    dados_do_catalogo = _ler_json(diretorio / NOME_CATALOGO, obrigatorio=True)
     nomes_de_cursos = _ler_json(diretorio / NOME_CURSOS, obrigatorio=False)
-    disciplinas = tuple(
-        _montar_disciplina(codigo, dados, anomalias)
-        for codigo, dados in sorted(catalogo.items()))
-    grades = tuple(
-        _montar_grade_do_arquivo(arquivo, catalogo, nomes_de_cursos,
-                                 anomalias)
-        for arquivo in sorted((diretorio / PASTA_GRADES).glob("*.json")))
-    return DadosLidos(disciplinas, grades, anomalias)
+    # Catálogo inteiro validado de uma vez: opção de optativa sem código é
+    # erro de coleta e aparece mesmo que nenhuma grade a use.
+    catalogo = _com_formato(
+        NOME_CATALOGO, lambda: _entradas(dados_do_catalogo))
+    brutas = [_ler_grade_do_arquivo(arquivo) for arquivo in sorted(
+        (diretorio / PASTA_GRADES).glob("*.json"))]
+    disciplinas, disciplinas_sem_nome = _montar_disciplinas(
+        dados_do_catalogo, _nomes_nas_grades(brutas))
+    cursos, da_montagem, cursos_sem_nome = _montar_cursos(
+        brutas, catalogo, nomes_de_cursos)
+    return DadosLidos(
+        disciplinas, cursos,
+        Anomalias(da_montagem, cursos_sem_nome, disciplinas_sem_nome))
 
 
 def _ler_json(caminho: Path, obrigatorio: bool):
@@ -95,97 +97,84 @@ def _ler_json(caminho: Path, obrigatorio: bool):
             f"JSON válido.") from None
 
 
-def _montar_disciplina(codigo, dados, anomalias) -> DisciplinaLida:
-    nome = dados.get("nome")
-    if not isinstance(nome, str) or not nome.strip():
-        # O catálogo traz alguns nomes vazios; o código identifica a
-        # disciplina até a coleta trazer o nome.
-        anomalias.disciplinas_sem_nome.append(codigo)
-        nome = codigo
-    disciplina = Disciplina(codigo, nome, dados.get("creditos"))
-    return DisciplinaLida(disciplina, dados.get("ementa"))
-
-
-def _montar_grade_do_arquivo(arquivo, catalogo, nomes_de_cursos, anomalias):
+def _com_formato(nome_do_arquivo: str, converter):
     try:
-        return _montar_grade(arquivo, catalogo, nomes_de_cursos, anomalias)
+        return converter()
     except KeyError as erro:
         raise DadosIlegiveis(
-            f"{arquivo.name} tem formato inesperado: falta o campo "
-            f"{erro} (esperado: 'vigencia' e 'periodos' ou 'linhas', e "
-            f"'codigo' em cada opção de optativa do catálogo)."
-        ) from None
+            f"{nome_do_arquivo} tem formato inesperado: falta o campo "
+            f"{erro} (grade: 'vigencia' e 'periodos' ou 'linhas'; "
+            f"catálogo: 'codigo' em cada opção de optativa).") from None
     except (TypeError, AttributeError):
         raise DadosIlegiveis(
-            f"{arquivo.name} tem formato inesperado: esperado 'vigencia' "
-            f"e 'periodos' (código → número do período) ou 'linhas'."
-        ) from None
+            f"{nome_do_arquivo} tem formato inesperado: confira os campos "
+            f"e seus tipos.") from None
 
 
-def _montar_grade(arquivo, catalogo, nomes_de_cursos, anomalias) -> GradeLida:
-    curso = arquivo.stem
+def _entradas(dados_do_catalogo: dict) -> dict[str, EntradaDoCatalogo]:
+    return {
+        codigo: EntradaDoCatalogo(
+            dados.get("nome"), dados.get("creditos"),
+            tuple(o["codigo"] for o in dados.get("grupo_disciplinas") or []))
+        for codigo, dados in dados_do_catalogo.items()}
+
+
+def _ler_grade_do_arquivo(arquivo: Path) -> _GradeBruta:
+    return _com_formato(arquivo.name, lambda: _ler_grade(arquivo))
+
+
+def _ler_grade(arquivo: Path) -> _GradeBruta:
     dados = _ler_json(arquivo, obrigatorio=True)
-    nome = nomes_de_cursos.get(curso)
-    if not nome:
-        anomalias.cursos_sem_nome.append(curso)
-        nome = nome_legivel(curso)
-    por_periodo: dict[int, list] = {}
-    normais_vistos: set[str] = set()
-    for linha in sorted(_linhas(dados), key=lambda x: x["periodo"]):
-        codigo = linha["codigo"]
-        eletiva = tipo_de_eletiva(codigo)
-        if eletiva is None and codigo not in catalogo:
-            anomalias.codigos_da_grade_fora_do_catalogo.append(
-                (curso, codigo))
-            continue
-        if eletiva is not None and not (linha.get("creditos") or 0) > 0:
-            # Sem os créditos do currículo não há o que completar: o código
-            # não é carregado (grade coletada antes das linhas, ou página
-            # sem créditos).
-            anomalias.eletivos_sem_creditos.append((curso, codigo))
-            continue
-        montado = _montar_codigo(
-            linha, eletiva, catalogo.get(codigo, {}), catalogo, anomalias)
-        if isinstance(montado, CodigoNormal):
-            if codigo in normais_vistos:
-                continue  # disciplina normal repetida: vale o menor período
-            normais_vistos.add(codigo)
-        por_periodo.setdefault(linha["periodo"], []).append(montado)
-    periodos = tuple(Periodo(numero, tuple(codigos))
-                     for numero, codigos in por_periodo.items())
-    return GradeLida(
-        curso, nome, GradeCurricular(curso, dados["vigencia"], periodos))
-
-
-def _linhas(dados) -> list[dict]:
-    """Linhas da grade; arquivos antigos só têm código -> período."""
     if "linhas" in dados:
-        return dados["linhas"]
-    return [{"periodo": numero, "codigo": codigo, "nome": None,
-             "creditos": None}
-            for codigo, numero in dados["periodos"].items()]
+        linhas = tuple(
+            LinhaDaGrade(linha["periodo"], linha["codigo"], linha.get("nome"),
+                         linha.get("creditos")) for linha in dados["linhas"])
+    else:  # grade coletada antes das linhas: só código -> período
+        linhas = tuple(
+            LinhaDaGrade(periodo, codigo)
+            for codigo, periodo in dados["periodos"].items())
+    return _GradeBruta(arquivo.stem, dados["vigencia"], linhas)
 
 
-def _montar_codigo(linha, eletiva, no_catalogo, catalogo, anomalias):
-    codigo = linha["codigo"]
-    creditos_da_linha = linha.get("creditos")
-    if eletiva is not None:
-        # Os créditos a completar são os do currículo, não os da ementa.
-        return CodigoEletivo(codigo, eletiva, creditos_da_linha)
-    grupo = no_catalogo.get("grupo_disciplinas") or []
-    nome = no_catalogo.get("nome") or linha.get("nome")
-    nome = nome if isinstance(nome, str) and nome.strip() else None
-    if tipo_do_codigo(codigo, nome, bool(grupo)) is TipoDeCodigo.NORMAL:
-        return CodigoNormal(codigo, codigo)
-    opcoes = []
-    for opcao in grupo:
-        if opcao["codigo"] in catalogo:
-            opcoes.append(opcao["codigo"])
-        else:
-            anomalias.opcoes_fora_do_catalogo.append((codigo, opcao["codigo"]))
-    if not opcoes:
-        anomalias.optativos_sem_opcoes.append(codigo)
-    creditos = creditos_da_linha
-    if creditos is None:
-        creditos = no_catalogo.get("creditos")
-    return CodigoOptativo(codigo, tuple(opcoes), nome, creditos)
+def _nomes_nas_grades(brutas) -> dict[str, str]:
+    nomes: dict[str, str] = {}
+    for bruta in brutas:
+        for linha in bruta.linhas:
+            if linha.nome and linha.nome.strip():
+                nomes.setdefault(str(linha.codigo), linha.nome)
+    return nomes
+
+
+def _montar_disciplinas(dados_do_catalogo, nomes_nas_grades):
+    """Disciplinas do catálogo e os códigos que ficaram sem nome nenhum."""
+    disciplinas, sem_nome = [], []
+    for codigo, dados in sorted(dados_do_catalogo.items()):
+        nome = dados.get("nome")
+        if not isinstance(nome, str) or not nome.strip():
+            # O catálogo traz alguns nomes vazios: vale o nome da grade; sem
+            # ele, o código identifica a disciplina até a coleta trazê-lo.
+            nome = nomes_nas_grades.get(codigo)
+            if nome is None:
+                sem_nome.append(codigo)
+                nome = codigo
+        disciplinas.append(DisciplinaLida(
+            Disciplina(codigo, nome, dados.get("creditos")),
+            dados.get("ementa")))
+    return tuple(disciplinas), sem_nome
+
+
+def _montar_cursos(brutas, catalogo, nomes_de_cursos):
+    """Cursos com a grade montada, as anomalias das grades e os cursos sem
+    nome conhecido."""
+    cursos, sem_nome = [], []
+    anomalias = AnomaliasDaGrade()
+    for bruta in brutas:
+        montada = montar_grade(
+            bruta.curso, bruta.vigencia, bruta.linhas, catalogo)
+        anomalias = anomalias.acrescentar(montada.anomalias)
+        nome = nomes_de_cursos.get(bruta.curso)
+        if not nome:
+            sem_nome.append(bruta.curso)
+            nome = nome_legivel(bruta.curso)
+        cursos.append(CursoLido(bruta.curso, nome, montada.grade))
+    return tuple(cursos), anomalias, sem_nome

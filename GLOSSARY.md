@@ -19,7 +19,7 @@ Ano que identifica a grade de um curso, tirado do rótulo do currículo na pági
 _Avoid_: versão, ano da grade
 
 **Período**:
-Posição numérica (1, 2, …) dentro da grade curricular. Não confundir com **Semestre**.
+Número de ordem (1, 2, …) de um bloco da grade curricular. Não confundir com **Semestre**.
 _Avoid_: semestre (quando for posição na grade)
 
 **Semestre**:
@@ -34,7 +34,7 @@ Item do catálogo, identificado por um código `AAA9999` (três letras e quatro 
 _Avoid_: matéria
 
 **Código curricular**:
-Posição de uma grade que o aluno precisa preencher. Pode ser normal, optativo ou eletivo. Cada ocorrência numa grade é uma posição própria, mesmo com o mesmo código.
+Posição de uma grade que o aluno precisa preencher. Pode ser normal, optativo ou eletivo. Cada ocorrência de optativo ou eletivo é uma posição própria, mesmo com o mesmo código.
 _Avoid_: slot, vaga (de grade), contêiner
 
 **Código normal**:
@@ -55,6 +55,19 @@ Eletiva sem aprovação da coordenação; conta no máximo 8 créditos.
 
 **Eletiva de orientação**:
 Eletiva aprovada pelo coordenador; conta no máximo 16 créditos.
+
+**Montagem da grade**:
+Cruzamento das linhas da grade com o catálogo: cada linha vira um código curricular, ou fica de fora e é registrada como anomalia.
+
+**Classificação**:
+Decisão do tipo de um código (normal, optativo ou eletivo, e livre ou de orientação) pelo código e pelo nome, porque a PUC não informa o tipo.
+
+**Ocorrência**:
+Número de ordem (1, 2, …) de um mesmo código repetido dentro de um período. Com o período e o código, identifica a posição na grade (é a coluna `ordem` do código curricular).
+_Avoid_: repetição, índice
+
+**Entrada do catálogo**:
+O que o catálogo sabe sobre um código: nome, créditos e, se houver, o conjunto de opções. A montagem da grade a cruza com a linha da grade.
 
 **Linha da grade**:
 Linha da tabela de periodização na página do curso (período, código, nome e créditos). É dado coletado; a carga a transforma em código curricular.
@@ -108,3 +121,9 @@ Obtenção dos dados da PUC (catálogo, grades, siglas) por scripts offline, a p
 
 **Carga**:
 Gravação do diretório de dados no banco, por comando, de forma idempotente e numa transação só.
+
+**Anomalia**:
+Dado coletado que a carga não pôde usar como veio (código fora do catálogo, eletivo sem créditos, nome vazio) e que ela corrige ou deixa de fora e registra.
+
+**Relatório da carga**:
+Texto impresso ao fim da carga, com as contagens e as anomalias de cada tipo.
