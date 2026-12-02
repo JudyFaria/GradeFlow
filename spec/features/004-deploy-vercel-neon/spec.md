@@ -1,7 +1,7 @@
 # Spec: Deploy na Vercel com banco no Neon
 
 - **ID**: 004
-- **Status**: Aprovada
+- **Status**: Implementada
 - **Data**: 2026-11-16
 
 Requisitos: RNF-10, RNF-17 (SRS); AGENTS.md (Deploy, Segurança e privacidade, Frontend).
@@ -17,18 +17,18 @@ Não há ator final (Aluno ou Coordenação) nem fluxo de negócio. A página in
 
 ## Critérios de aceitação
 
-- [ ] CA1: Dado o repositório ligado ao projeto na Vercel, quando se faz push na `main`, então um deploy de produção é criado automaticamente e conclui sem erro.
-- [ ] CA2: Dada a URL de produção, quando se acessa `/`, então a página inicial do `frontend/` é servida com HTML, CSS e JS externos, e a CSP `default-src 'self'` está presente na resposta.
-- [ ] CA3: Dada a URL de produção, quando se consulta `/saude`, então a resposta é `{"status": "ok"}`, e um caminho inexistente responde 404 em `{"detail": ...}`.
-- [ ] CA4: Dado um acesso por `http://`, quando a requisição chega à Vercel, então ela é atendida só por HTTPS (redirecionada ou recusada) (RNF-10).
-- [ ] CA5: Dado o banco criado no Neon pela integração do Marketplace, quando se roda `python -m infra.migrar` apontando para ele, então a tabela de controle `migracoes_aplicadas` existe e a execução repetida não reaplica nada.
-- [ ] CA6: Dada a aplicação em produção, quando `DATABASE_URL` está definida só no painel da Vercel, então nenhum arquivo do repositório nem o histórico do git contém a URL de conexão, senha ou token.
-- [ ] CA7 (exceção): Dada a ausência de `DATABASE_URL` em produção, quando a aplicação sobe, então `/` e `/saude` respondem normalmente, e uma rota que dependa do banco responde 500 genérico, sem expor a causa (CA2 e CA3 da feature 003).
-- [ ] CA8 (exceção): Dada uma migração que falha no Neon, quando o comando roda, então ela é desfeita, o erro nomeia a migração e o banco de produção não fica meio migrado (CA6 da feature 003).
-- [ ] CA9 (exceção): Dado um deploy cujo front não é servido pela função (arquivos estáticos ausentes), quando se acessa `/`, então o problema é detectado na verificação pós-deploy e o front passa a ser servido no formato que a Vercel serve direto (TO-DO 1.1), sem mudar o contrato da API.
-- [ ] CA10: Dada a aplicação em execução na Vercel, quando atende requisições, então nenhuma gravação em disco ocorre (sistema de arquivos somente leitura).
-- [ ] CA11: Dado o repositório, quando se lê a seção "Comandos" do `AGENTS.md`, então ela traz como verificar o deploy e como migrar o banco de produção.
-- [ ] CA12: Dado o projeto, quando se roda `pytest` e `flake8`, então ambos passam sem erros.
+- [x] CA1: Dado o repositório ligado ao projeto na Vercel, quando se faz push na `main`, então um deploy de produção é criado automaticamente e conclui sem erro.
+- [x] CA2: Dada a URL de produção, quando se acessa `/`, então a página inicial do `frontend/` é servida com HTML, CSS e JS externos, e a CSP `default-src 'self'` está presente na resposta.
+- [x] CA3: Dada a URL de produção, quando se consulta `/saude`, então a resposta é `{"status": "ok"}`, e um caminho inexistente responde 404 em `{"detail": ...}`.
+- [x] CA4: Dado um acesso por `http://`, quando a requisição chega à Vercel, então ela é atendida só por HTTPS (redirecionada ou recusada) (RNF-10).
+- [x] CA5: Dado o banco criado no Neon pela integração do Marketplace, quando se roda `python -m infra.migrar` apontando para ele, então a tabela de controle `migracoes_aplicadas` existe e a execução repetida não reaplica nada.
+- [x] CA6: Dada a aplicação em produção, quando `DATABASE_URL` está definida só no painel da Vercel, então nenhum arquivo do repositório nem o histórico do git contém a URL de conexão, senha ou token.
+- [x] CA7 (exceção): Dada a ausência de `DATABASE_URL` em produção, quando a aplicação sobe, então `/` e `/saude` respondem normalmente, e uma rota que dependa do banco responde 500 genérico, sem expor a causa (CA2 e CA3 da feature 003).
+- [x] CA8 (exceção): Dada uma migração que falha no Neon, quando o comando roda, então ela é desfeita, o erro nomeia a migração e o banco de produção não fica meio migrado (CA6 da feature 003).
+- [x] CA9 (exceção): Dado um deploy cujo front não é servido pela função (arquivos estáticos ausentes), quando se acessa `/`, então o problema é detectado na verificação pós-deploy e o front passa a ser servido no formato que a Vercel serve direto (TO-DO 1.1), sem mudar o contrato da API.
+- [x] CA10: Dada a aplicação em execução na Vercel, quando atende requisições, então nenhuma gravação em disco ocorre (sistema de arquivos somente leitura).
+- [x] CA11: Dado o repositório, quando se lê a seção "Comandos" do `AGENTS.md`, então ela traz como verificar o deploy e como migrar o banco de produção.
+- [x] CA12: Dado o projeto, quando se roda `pytest` e `flake8`, então ambos passam sem erros.
 
 ## Regras de negócio
 

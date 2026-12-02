@@ -5,3 +5,9 @@ __pycache__/
 
 .env*
 .vercel/
+
+# Paginas do SAU salvas a mao (trazem token de sessao de aluno)
+scrapers/*.html
+scrapers/*_files/
+
+/imagens_protótipo/

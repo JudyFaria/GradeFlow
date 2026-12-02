@@ -32,7 +32,7 @@ Prevalência: o `AGENTS.md`, a `spec/constitution.md` e as decisões do `TO-DO.m
 - **Movimentação no grafo**: só é aceita se respeitar pré e co-requisitos em relação ao período de destino (RN-04, RNF-15). Se violar, a disciplina fica na origem, a coluna de destino fica vermelha e a mensagem diz qual dependência e em que período ela está (RF-20).
 - **Créditos por período: no máximo 30**: bloqueie a movimentação que levaria o período a mais de 30 (decisão que substitui o "< 30" do SRS em RN-06 e RF-21).
 - **Códigos curriculares**: normal = 1 disciplina; optativo = escolher 1 do conjunto (ícone de setas ida e volta); eletivo = buscar disciplinas de qualquer curso até completar os créditos mínimos (ícone de planeta com lupa) (RN-05, RF-24, RF-25).
-- **Eletivas**: contam no máximo 12 créditos de eletiva livre e 16 de eletiva de orientação (`orientacao` booleano, aprovada pelo coordenador). Excedente pode ser cursado, mas não é contabilizado (RN-15, RF-26).
+- **Eletivas**: contam no máximo 8 créditos de eletiva livre e 16 de eletiva de orientação (decisão que substitui os 12 do SRS em RN-15 e RF-26) (`orientacao` booleano, aprovada pelo coordenador). Excedente pode ser cursado, mas não é contabilizado (RN-15, RF-26).
 - **Matrícula**: só com vaga disponível, sem choque de horário com as outras turmas escolhidas e com pré/co-requisitos atendidos (RN-10). Registrada apenas por ação explícita em "Confirmar matrícula", nunca automaticamente (RF-44). Registrar consome vaga; cancelar apaga a matrícula e libera a vaga (RN-14, RF-45, RF-47).
 - **Turma**: capacidade de vagas > 0 (RN-08); um ou mais horários (`TURMA_HORARIO`); alertar conflito de horário com outra turma da mesma disciplina antes de salvar (RF-52); ao editar, alertar impacto em matrículas existentes (RF-53).
 - **Oferta** é definida só pela coordenação; o aluno apenas consulta (RN-07).
@@ -43,7 +43,7 @@ Prevalência: o `AGENTS.md`, a `spec/constitution.md` e as decisões do `TO-DO.m
 - Grades, disciplinas e oferta ficam no banco, nunca no código (RNF-17).
 
 ## Modelo de dados
-Relacional, 20 tabelas (SRS, Apêndice B): `CURSO`, `GRADE_CURRICULAR`, `PERIODO`, `CODIGO`, `NORMAL`, `CONJUNTO_OPTATIVAS`, `OPTATIVA_DISCIPLINA`, `CONJUNTO_ELETIVAS`, `ELETIVA_DISCIPLINA`, `DISCIPLINA`, `GRUPO_PREREQUISITO` + `GRUPO_PREREQUISITO_ITEM` (grupos alternativos "OU" de itens exigidos juntos "E", como no protótipo; substituem o tipo `PRE` de `DISCIPLINA_REQUISITO`), co-requisitos (simétricos), `TURMA` (período letivo, capacidade, qtd. de alunos, status), `TURMA_HORARIO` (com `sala`, preenchida pela coordenação), `STATUS` (entidade separada: AP, CP, CL, EA, LT, RF, RM), `ALUNO` (matrícula, e-mail, usuário, senha, CR; mais `firebase_uid`, `senha_hash_legado` e `senha_salt_legado` só durante a migração dos usuários do protótipo), `ALUNO_CURSO`, `ALUNO_TURMA`, `FALTA_CURSAR`, `PLANEJAMENTO`, `PLANEJAMENTO_DISCIPLINA`. Um aluno pode ter vários cursos (RN-01). A qtd. de alunos da turma vem das matrículas.
+Relacional, 20 tabelas do SRS (Apêndice B) mais `PLANEJAMENTO_COLUNA_EXTRA` (TO-DO, seção 0.1) e `DISCIPLINA_COREQUISITO`, ajustadas assim: `CURSO`, `GRADE_CURRICULAR`, `PERIODO`, `CODIGO` (com `ordem`: optativo e eletivo podem se repetir no período), `NORMAL`, `CONJUNTO_OPTATIVAS`, `OPTATIVA_DISCIPLINA`, `CONJUNTO_ELETIVAS`, `ELETIVA_DISCIPLINA`, `DISCIPLINA`, `GRUPO_PREREQUISITO` + `GRUPO_PREREQUISITO_ITEM` (grupos alternativos "OU" de itens exigidos juntos "E", como no protótipo; substituem o tipo `PRE` de `DISCIPLINA_REQUISITO`), `DISCIPLINA_COREQUISITO` (co-requisitos simétricos, um par por linha; no lugar do tipo `CO` de `DISCIPLINA_REQUISITO`), `TURMA` (período letivo e capacidade; sem status nem quantidade de alunos), `TURMA_HORARIO` (com `sala`, preenchida pela coordenação), `STATUS` (siglas do SAU de situação do aluno em disciplina, como EA e AP; é a situação do aluno na turma, em `ALUNO_TURMA`, e não da oferta; carregada de `dados/siglas.json`), `ALUNO` (matrícula, e-mail, usuário, senha, CR; mais `firebase_uid`, `senha_hash_legado` e `senha_salt_legado` só durante a migração dos usuários do protótipo), `ALUNO_CURSO`, `ALUNO_TURMA`, `FALTA_CURSAR`, `PLANEJAMENTO`, `PLANEJAMENTO_DISCIPLINA`. Um aluno pode ter vários cursos (RN-01). A qtd. de alunos da turma vem das matrículas.
 
 ## Segurança e privacidade
 - Tudo exige login, exceto cadastro e login (RF-09, RNF-07).
@@ -69,11 +69,12 @@ As verificações (pré/co-requisitos, créditos, vagas, choque de horário, lim
 - `pip install -r requirements.txt`: instala as dependências.
 - `uvicorn app.main:app --reload`: roda a aplicação (front em `/`, API em `/saude` etc.).
 - `pytest`: roda os testes. Os que precisam de PostgreSQL só rodam com `TEST_DATABASE_URL` definida; sem ela são ignorados.
+- Banco de teste: `docker compose up -d --wait` sobe um PostgreSQL descartável (porta 5433, dados em memória); depois `export TEST_DATABASE_URL=postgresql://gradeflow:teste@localhost:5433/gradeflow_teste` e rode `pytest`. Cada teste usa um schema temporário (fixture `banco`). Se `TEST_DATABASE_URL` for igual a `DATABASE_URL`, os testes de banco recusam rodar. Para desligar: `docker compose down`.
 - `flake8`: verifica o estilo (PEP-8).
 - `DATABASE_URL=... python -m infra.migrar`: aplica as migrações pendentes (`infra/migracoes/*.sql`); idempotente, sempre por comando, nunca na subida da aplicação.
 - Migrar o banco de produção (Neon): no seu terminal, `DATABASE_URL='<connection string do painel do Neon>' python -m infra.migrar`. A URL nunca entra no repositório nem em conversas.
 - Verificar o deploy (preview ou produção), com `URL` do deploy: `curl -si URL/` (HTML e cabeçalho `content-security-policy: default-src 'self'`), `curl -s URL/saude` (`{"status":"ok"}`), `curl -s URL/nao-existe` (404 com `detail`) e `curl -sI http://HOST/` (deve redirecionar para HTTPS).
-- Popular o banco: a definir com a carga de dados (seção 2 do `TO-DO.md`).
+- Popular o banco (catálogo, cursos, grades, pré e co-requisitos e siglas de `STATUS`; lê `dados/`, ou o diretório passado por argumento): `DATABASE_URL=... python -m infra.carregar [diretorio]`; idempotente, tudo numa transação, imprime um relatório com contagens e anomalias; nunca na subida da aplicação. Banco local ou de teste: use a respectiva URL. Neon: no seu terminal, `DATABASE_URL='<connection string do painel do Neon>' python -m infra.carregar`; a URL nunca entra no repositório nem em conversas. Rode `infra.migrar` antes.
 
 ## Tecnologias
 Python, FastAPI, PostgreSQL (Neon em produção), pytest e flake8 no backend; HTML, CSS e JavaScript puros no frontend, sem framework nem etapa de build.
@@ -102,3 +103,16 @@ Vercel, com deploy automático a cada push na `main`. Banco PostgreSQL no Neon (
 - Nunca faça commit nem push sem eu pedir. Push na `main` faz deploy em produção.
 - Não adicione framework de frontend, build de frontend, outro linter ou formatador, nem dependências sem eu pedir.
 - Pedido ambíguo: pergunte antes de implementar.
+
+## Agent skills
+
+### Issue tracker
+Specs e tickets em markdown local, em `spec/features/NNN-slug/`. Veja `docs/agents/issue-tracker.md`.
+
+### Domain docs
+Single-context: `GLOSSARY.md` na raiz e `docs/adr/`. Veja `docs/agents/domain.md`.
+
+### Ajustes às skills
+- `/implement` NÃO faz commit: ao terminar, pare e me peça.
+- Onde uma skill mandar rodar "typecheck", rode `pytest` e `flake8`.
+- A regra de pronto continua a de "Regras de trabalho" deste arquivo.

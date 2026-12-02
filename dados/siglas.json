@@ -1,0 +1,644 @@
+[
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "AP",
+        "descricao": "aprovado"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "AT",
+        "descricao": "trancamento de matrícula"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CA",
+        "descricao": "cancelada administrativamente"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CC",
+        "descricao": "crédito creditado"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CD",
+        "descricao": "cancelada no DE-PARA (3ª fase de matrícula)"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CJ",
+        "descricao": "cancelada no DE-PARA (2ª fase de matrícula)"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CL",
+        "descricao": "cancelada sem alteração de carnê"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CP",
+        "descricao": "cumpriu"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CT",
+        "descricao": "crédito transferido"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "DS",
+        "descricao": "dispensado"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "DT",
+        "descricao": "trancamento após CD ou CJ"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "EA",
+        "descricao": "em andamento"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "IN",
+        "descricao": "incompleto"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "LT",
+        "descricao": "trancamento após CL"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "NC",
+        "descricao": "não cumpriu"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "NI",
+        "descricao": "grau não informado"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "RF",
+        "descricao": "reprovado por faltas"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "RM",
+        "descricao": "reprovado por média"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "AC",
+        "descricao": "Atividade Complementar"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "ED",
+        "descricao": "eletiva do departamento"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "EF",
+        "descricao": "eletiva fora do departamento"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "EL",
+        "descricao": "eletiva livre"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "EO",
+        "descricao": "eletiva de orientação"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "NC",
+        "descricao": "não curricular"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "OB",
+        "descricao": "obrigatória básica"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "OC",
+        "descricao": "obrigatória do curso"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "OE",
+        "descricao": "obrigatória da ênfase"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "OG",
+        "descricao": "obrigatória geral"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "OH",
+        "descricao": "obrigatória da habilitação"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "OP",
+        "descricao": "obrigatória pedagógica"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "OR",
+        "descricao": "obrigatória religiosa"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "PB",
+        "descricao": "optativa básica"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "PC",
+        "descricao": "optativa do curso"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "PE",
+        "descricao": "optativa da ênfase"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "PG",
+        "descricao": "optativa geral"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "PH",
+        "descricao": "optativa da habilitação"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "PR",
+        "descricao": "optativa religiosa"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "AB",
+        "descricao": "abandono"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "AD",
+        "descricao": "em admissão"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "CJ",
+        "descricao": "matrícula cancelada judicialmente"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "DA",
+        "descricao": "matrícula desativada"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "DL",
+        "descricao": "desligado da instituição"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "DR",
+        "descricao": "desligado da instituição pelo reitor"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "EC",
+        "descricao": "encerrado o convênio"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "EX",
+        "descricao": "transferido para outra IES"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "FL",
+        "descricao": "falecido"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "FR",
+        "descricao": "formado"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "HF",
+        "descricao": "habilitado à formatura"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "JB",
+        "descricao": "jubilado"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "MC",
+        "descricao": "matriculado em convênio"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "MT",
+        "descricao": "matriculado"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "ME",
+        "descricao": "matriculado no exterior"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "SU",
+        "descricao": "suspenso"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "TR",
+        "descricao": "matrícula trancada"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "VR",
+        "descricao": "matriculado no verão"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "AA",
+        "descricao": "acréscimo administrativo"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "AC",
+        "descricao": "acréscimo em 10 dias"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "AE",
+        "descricao": "aproveitamento de estudos"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "AJ",
+        "descricao": "acréscimo na 2º fase de matrícula"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "DD",
+        "descricao": "dispensa de disciplina"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "MA",
+        "descricao": "matrícula atrasada"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "MN",
+        "descricao": "matrícula normal"
+    },
+    {
+        "nivel": "Graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "MV",
+        "descricao": "matrícula de verão"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "AP",
+        "descricao": "aprovado"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "AT",
+        "descricao": "trancamento de matrícula"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CA",
+        "descricao": "cancelada administrativamente"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CD",
+        "descricao": "cancelada no DE-PARA"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CL",
+        "descricao": "cancelada sem alteração de carnê"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CP",
+        "descricao": "cumpriu"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "CT",
+        "descricao": "crédito transferido"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "DS",
+        "descricao": "dispensado"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "DT",
+        "descricao": "trancamento após CD"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "EA",
+        "descricao": "em andamento"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "IN",
+        "descricao": "incompleto"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "LT",
+        "descricao": "trancamento após CL"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "NC",
+        "descricao": "não cumpriu"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "NI",
+        "descricao": "grau não informado"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "RF",
+        "descricao": "reprovado por faltas"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação em disciplina",
+        "sigla": "RM",
+        "descricao": "reprovado por média"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "CC",
+        "descricao": "confere crédito"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de disciplina",
+        "sigla": "NC",
+        "descricao": "não confere crédito"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "AB",
+        "descricao": "abandono"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "AD",
+        "descricao": "em admissão"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "AF",
+        "descricao": "afastado"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "CJ",
+        "descricao": "matrícula cancelada judicialmente"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "DL",
+        "descricao": "desligado da instituição"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "DR",
+        "descricao": "desligado da instituição pelo reitor"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "EC",
+        "descricao": "encerrado o convênio"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "EX",
+        "descricao": "transferido para outra IES"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "FL",
+        "descricao": "falecido"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "HT",
+        "descricao": "habilitado por defesa de tese"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "JB",
+        "descricao": "jubilado"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "MC",
+        "descricao": "matriculado em convênio"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "MT",
+        "descricao": "matriculado"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "SU",
+        "descricao": "suspenso"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "TC",
+        "descricao": "matrícula trancada (pós-graduação)"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "TD",
+        "descricao": "tese defendida e exemplares entregues"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Situação do aluno em período",
+        "sigla": "VR",
+        "descricao": "matriculado no verão"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "AA",
+        "descricao": "acréscimo administrativo"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "AC",
+        "descricao": "acréscimo em 10 dias"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "AE",
+        "descricao": "aproveitamento de estudos"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "DD",
+        "descricao": "dispensa de disciplina"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "MA",
+        "descricao": "matrícula atrasada"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "MN",
+        "descricao": "matrícula normal"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "MV",
+        "descricao": "matrícula de verão"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "NL",
+        "descricao": "nivelamento de língua estrangeira"
+    },
+    {
+        "nivel": "Pós-graduação",
+        "lista": "Tipo de matrícula",
+        "sigla": "PC",
+        "descricao": "produção científica"
+    }
+]

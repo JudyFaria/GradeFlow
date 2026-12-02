@@ -1,0 +1,296 @@
+{
+    "curriculo": "Periodização – Bacharelado em Ciências Econômicas (Currículo 2023)",
+    "vigencia": 2023,
+    "coletado_em": "2026-12-02",
+    "periodos": {
+        "ACP0900": 8,
+        "CRE1200": 2,
+        "CRE1227": 3,
+        "CRE1241": 4,
+        "CRE1275": 5,
+        "ECO0203": 8,
+        "ECO0300": 8,
+        "ECO0400": 8,
+        "ECO0700": 8,
+        "ECO1141": 1,
+        "ECO1142": 3,
+        "ECO1143": 4,
+        "ECO1144": 5,
+        "ECO1145": 6,
+        "ECO1146": 6,
+        "ECO1241": 1,
+        "ECO1242": 2,
+        "ECO1243": 2,
+        "ECO1244": 3,
+        "ECO1245": 4,
+        "ECO1341": 1,
+        "ECO1441": 3,
+        "ECO1442": 4,
+        "ECO1443": 5,
+        "ECO1541": 4,
+        "ECO1542": 5,
+        "ECO1543": 6,
+        "ECO1741": 2,
+        "ECO1742": 3,
+        "ECO1743": 4,
+        "ECO1811": 7,
+        "ECO1812": 8,
+        "ELD0900": 8,
+        "ELL0900": 8,
+        "FIL0700": 7,
+        "HIS1641": 2,
+        "INF1514": 1,
+        "MAT1341": 1,
+        "MAT1342": 2,
+        "MAT1343": 3,
+        "SOC0212": 6
+    },
+    "linhas": [
+        {
+            "periodo": 1,
+            "codigo": "ECO1141",
+            "nome": "Introdução à Microeconomia",
+            "creditos": 4
+        },
+        {
+            "periodo": 1,
+            "codigo": "ECO1241",
+            "nome": "Introdução à Macroeconomia",
+            "creditos": 4
+        },
+        {
+            "periodo": 1,
+            "codigo": "ECO1341",
+            "nome": "Introdução à Economia Aplicada",
+            "creditos": 6
+        },
+        {
+            "periodo": 1,
+            "codigo": "INF1514",
+            "nome": "Introdução à Análise de Dados para Economia",
+            "creditos": 6
+        },
+        {
+            "periodo": 1,
+            "codigo": "MAT1341",
+            "nome": "Cálculo I para Economia",
+            "creditos": 6
+        },
+        {
+            "periodo": 2,
+            "codigo": "CRE1200",
+            "nome": "O Humano e o Fenômeno Religioso",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "ECO1242",
+            "nome": "Teoria Macroeconômica I",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "ECO1243",
+            "nome": "Indicadores Econômicos e sociais",
+            "creditos": 6
+        },
+        {
+            "periodo": 2,
+            "codigo": "ECO1741",
+            "nome": "Finanças I",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "HIS1641",
+            "nome": "História Econômica Geral",
+            "creditos": 4
+        },
+        {
+            "periodo": 2,
+            "codigo": "MAT1342",
+            "nome": "Cálculo II para Economia",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "CRE1227",
+            "nome": "O Cristianismo",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "ECO1142",
+            "nome": "Teoria Microeconômica I",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "ECO1244",
+            "nome": "Teoria Macroeconômica II",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "ECO1441",
+            "nome": "Probabilidade e Estatística",
+            "creditos": 6
+        },
+        {
+            "periodo": 3,
+            "codigo": "ECO1742",
+            "nome": "Contabilidade e análise de balanços",
+            "creditos": 4
+        },
+        {
+            "periodo": 3,
+            "codigo": "MAT1343",
+            "nome": "Álgebra Linear para Economia",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "CRE1241",
+            "nome": "Ética Cristã",
+            "creditos": 2
+        },
+        {
+            "periodo": 4,
+            "codigo": "ECO1143",
+            "nome": "Teoria Microeconômica II",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "ECO1245",
+            "nome": "Economia Monetária",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "ECO1442",
+            "nome": "Econometria I",
+            "creditos": 6
+        },
+        {
+            "periodo": 4,
+            "codigo": "ECO1541",
+            "nome": "Economia Brasileira I",
+            "creditos": 4
+        },
+        {
+            "periodo": 4,
+            "codigo": "ECO1743",
+            "nome": "Finanças II",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "CRE1275",
+            "nome": "Ética Socioambiental e Direitos Humanos",
+            "creditos": 2
+        },
+        {
+            "periodo": 5,
+            "codigo": "ECO1144",
+            "nome": "Teoria Microeconômica III",
+            "creditos": 4
+        },
+        {
+            "periodo": 5,
+            "codigo": "ECO1443",
+            "nome": "Econometria II",
+            "creditos": 6
+        },
+        {
+            "periodo": 5,
+            "codigo": "ECO1542",
+            "nome": "Economia Brasileira II",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "ECO1145",
+            "nome": "Economia do Setor Público",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "ECO1146",
+            "nome": "Economia Internacional",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "ECO1543",
+            "nome": "História do Pensamento Econômico",
+            "creditos": 4
+        },
+        {
+            "periodo": 6,
+            "codigo": "SOC0212",
+            "nome": "Optativa de Ciências Sociais",
+            "creditos": 4
+        },
+        {
+            "periodo": 7,
+            "codigo": "ECO1811",
+            "nome": "Monografia I",
+            "creditos": 8
+        },
+        {
+            "periodo": 7,
+            "codigo": "FIL0700",
+            "nome": "Optativa de Filosofia",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "ECO1812",
+            "nome": "Monografia II",
+            "creditos": 8
+        },
+        {
+            "periodo": 8,
+            "codigo": "ECO0203",
+            "nome": "Optativa de ênfase em Macroeconomia",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "ECO0300",
+            "nome": "Optativa de ênfase em Economia Aplicada",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "ECO0400",
+            "nome": "Optativa de Métodos Quantitativos",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "ECO0700",
+            "nome": "Optativa de ênfase em Finanças",
+            "creditos": 4
+        },
+        {
+            "periodo": 8,
+            "codigo": "ELD0900",
+            "nome": "Eletivas do Departamento",
+            "creditos": 8
+        },
+        {
+            "periodo": 8,
+            "codigo": "ELL0900",
+            "nome": "Eletivas Livres",
+            "creditos": 16
+        },
+        {
+            "periodo": 8,
+            "codigo": "ACP0900",
+            "nome": "Atividades Complementares",
+            "creditos": 6
+        }
+    ]
+}

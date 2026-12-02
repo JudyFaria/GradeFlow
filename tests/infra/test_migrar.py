@@ -3,16 +3,11 @@
 Usam um PostgreSQL real só se TEST_DATABASE_URL existir (D2); sem ele, os
 testes de banco são ignorados e o resto roda com conexão simulada.
 """
-import os
-
 import pytest
 
 from infra import migrar
 from infra.erros import ErroDeMigracao
-
-URL_DE_TESTE = os.environ.get("TEST_DATABASE_URL")
-precisa_de_banco = pytest.mark.skipif(
-    not URL_DE_TESTE, reason="TEST_DATABASE_URL não definida")
+from tests.banco_de_teste import precisa_de_banco
 
 
 def test_lista_as_migracoes_em_ordem_de_nome(tmp_path):
@@ -21,11 +16,6 @@ def test_lista_as_migracoes_em_ordem_de_nome(tmp_path):
 
     assert [m.name for m in migrar.listar_migracoes(tmp_path)] == [
         "0001_a.sql", "0002_b.sql"]
-
-
-def test_pasta_de_migracoes_do_projeto_nao_cria_tabela_de_negocio():
-    for arquivo in migrar.listar_migracoes(migrar.PASTA_MIGRACOES):
-        assert "create table" not in arquivo.read_text().lower()
 
 
 class ConexaoSimulada:
@@ -92,27 +82,23 @@ def test_falha_desfaz_para_e_informa_o_nome(tmp_path):
 
 
 @precisa_de_banco
-def test_banco_real_e_idempotente(tmp_path):
+def test_banco_real_e_idempotente(tmp_path, schema_vazio):
     import psycopg
     pasta = _migracoes(tmp_path, m0001="select 1;")
-    with psycopg.connect(URL_DE_TESTE) as conexao:
-        conexao.execute("drop table if exists migracoes_aplicadas")
+    with psycopg.connect(schema_vazio.url_da_sessao) as conexao:
         assert migrar.aplicar_pendentes(conexao, pasta) == ["m0001.sql"]
         assert migrar.aplicar_pendentes(conexao, pasta) == []
-        conexao.execute("drop table migracoes_aplicadas")
 
 
 @precisa_de_banco
-def test_banco_real_desfaz_migracao_que_falha(tmp_path):
+def test_banco_real_desfaz_migracao_que_falha(tmp_path, schema_vazio):
     import psycopg
     pasta = _migracoes(
         tmp_path,
         m0001="create table teste_migracao (id int); select * from nada;")
-    with psycopg.connect(URL_DE_TESTE) as conexao:
-        conexao.execute("drop table if exists migracoes_aplicadas")
+    with psycopg.connect(schema_vazio.url_da_sessao) as conexao:
         with pytest.raises(ErroDeMigracao):
             migrar.aplicar_pendentes(conexao, pasta)
         existe = conexao.execute(
             "select to_regclass('teste_migracao')").fetchone()[0]
         assert existe is None
-        conexao.execute("drop table if exists migracoes_aplicadas")

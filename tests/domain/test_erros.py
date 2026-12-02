@@ -28,3 +28,12 @@ def test_erro_nao_encontrado_e_um_erro_de_dominio_com_a_mensagem():
 
     assert isinstance(erro, ErroDeDominio)
     assert str(erro) == "Planejamento não encontrado"
+
+
+def test_dado_curricular_invalido_e_um_erro_de_dominio_com_a_mensagem():
+    from domain.erros import DadoCurricularInvalido
+
+    erro = DadoCurricularInvalido("Código inválido: inf1039")
+
+    assert isinstance(erro, ErroDeDominio)
+    assert str(erro) == "Código inválido: inf1039"

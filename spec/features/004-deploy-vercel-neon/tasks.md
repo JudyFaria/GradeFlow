@@ -23,11 +23,11 @@ Legenda: **[Claude]** feito no repositório; **[Você]** feito nos painéis/cont
 
 - [x] T9 [Você + Claude]: Deploy de preview a partir de uma branch, com push pedido por você (R4, D4); conferir `/`, `/saude`, 404, CSP e HTTPS (CA2 a CA4)
 - [x] T10 [Claude]: (não foi necessária: o `StaticFiles` serviu o front no preview) Se `/` não servir (CA9), mover os estáticos para `public/` e ajustar `app/main.py` e a CSP
-- [ ] T11 [Você]: Push na `main` e conferir o deploy de produção (CA1)
-- [ ] T12: Marcar os itens da seção 1.1 do `TO-DO.md`
+- [x] T11 [Você]: Push na `main` e conferir o deploy de produção (CA1)
+- [x] T12: Marcar os itens da seção 1.1 do `TO-DO.md`
 
 ## Validação
 
-- [ ] T13: `pytest` passando (CA12)
-- [ ] T14: `flake8` sem erros (CA12)
-- [ ] T15: Critérios de aceitação conferidos e status da spec atualizado
+- [x] T13: `pytest` passando (CA12)
+- [x] T14: `flake8` sem erros (CA12)
+- [x] T15: Critérios de aceitação conferidos e status da spec atualizado

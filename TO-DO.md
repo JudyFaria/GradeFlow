@@ -13,9 +13,12 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
 
 - **Stack:** FastAPI + PostgreSQL, com as camadas da `spec/constitution.md`: `domain/` ← `use_cases/` ← `infra/` e `app/`. As camadas sugeridas no §9.1 do documento ponte (`application/`, `infrastructure/`, `interfaces/`) **não** valem.
 - **Limite de créditos:** no máximo 30 por período. Bloqueia só quando o total **passa** de 30 (`> 30`, como no protótipo, §5.7).
+- **Limites de eletivas:** contam no máximo 8 créditos de eletiva livre e 16 de eletiva de orientação (o SRS diz 12 para a livre em RN-15 e RF-26). Só existem esses dois tipos de eletiva; o tipo é do grupo (código eletivo da grade), e a disciplina adicionada pelo aluno pode ter marca própria de orientação, aprovada pelo coordenador.
 - **Horários:** são duas funcionalidades diferentes, e as duas entram:
   - **Micro-horário** (SRS 4.4): grade semanal das turmas ofertadas pela coordenação, usada para escolher turmas antes da matrícula.
   - **Agenda** (protótipo, §6.2): mostra o horário, a aula e a sala das disciplinas em que o aluno **está matriculado**.
+- **STATUS:** é a situação do aluno na turma (sigla do SAU, ex.: EA, AP), não um estado da oferta; diverge do SRS (Apêndice B), que a liga a `TURMA`. `TURMA` não tem status nem quantidade de alunos (esta vem de `ALUNO_TURMA`).
+- **Colunas extras do planejamento:** tabela `PLANEJAMENTO_COLUNA_EXTRA` (planejamento, ano, semestre), a mais que as 20 do SRS (Apêndice B), porque o protótipo persiste as colunas extras (§5.13). A opção de optativa e o grupo de pré-requisito escolhidos são conferidos no domínio (pertencer ao conjunto e à disciplina); o banco só garante que existem. `atualizado_em` é mantido pelo repositório.
 - **Pré-requisitos alternativos:** criar tabela nova de grupos de pré-requisito, seguindo o protótipo (grupos "OU" de itens "E").
 - **Funcionalidades do protótipo que o SRS não cita** (Concluídas, Sem período fixo, reset para a grade oficial, ajuda, "+ Período", login por apelido, recuperação de senha): **implementar**, seguindo o protótipo, mas dentro do escopo do SRS.
 - **Regra geral:** onde o protótipo e o SRS tratam da mesma coisa, seguir o protótipo e ajustar ao que o SRS exige explicitamente. Disso decorre:
@@ -50,34 +53,38 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
 
 ### 1.1 Deploy
 
-- [ ] Criar o projeto na Vercel ligado ao repositório, com deploy automático na `main`.
+- [x] Criar o projeto na Vercel ligado ao repositório, com deploy automático na `main`.
 - [x] Criar o banco no Neon pela integração do Marketplace da Vercel e ler a conexão de `DATABASE_URL`.
 - [x] Conferir que o FastAPI com `StaticFiles` serve o front na Vercel; se não servir, mover os arquivos estáticos para o formato que a Vercel serve direto.
 - [x] Rodar as migrações de schema e o seed no Neon fora do ciclo de requisição (o sistema de arquivos da Vercel é somente leitura).
 - [x] Configurar as variáveis de ambiente de produção (`DATABASE_URL` e o segredo de sessão/token) só no painel da Vercel, nunca no repositório.
 
+### 1.2 Banco de teste
+
+- [x] Subir um PostgreSQL descartável só de teste (Docker Compose) e rodar contra ele os testes de banco, com isolamento entre testes e teste de ponta a ponta do comando de migração (spec 006) **[N]**.
+
 ## 2. Catálogo de disciplinas e carga de dados (§3)
 
 ### 2.1 Modelo
-- [ ] `Disciplina`: código `^[A-Z]{3}\d{4}$`, nome, créditos anuláveis, grupos de pré-requisito, co-requisitos, opções de slot **[P]**.
-- [ ] Reconciliar as tabelas do §10 com o modelo relacional do SRS (Apêndice B): `DISCIPLINA`, `PERIODO`/`CODIGO`, `CONJUNTO_OPTATIVAS` e `OPTATIVA_DISCIPLINA` (slots e opções), `CONJUNTO_ELETIVAS` e `ELETIVA_DISCIPLINA`.
+- [x] `Disciplina`: código `^[A-Z]{3}\d{4}$`, nome, créditos anuláveis, grupos de pré-requisito, co-requisitos, opções de slot **[P]**.
+- [x] Reconciliar as tabelas do §10 com o modelo relacional do SRS (Apêndice B): `DISCIPLINA`, `PERIODO`/`CODIGO`, `CONJUNTO_OPTATIVAS` e `OPTATIVA_DISCIPLINA` (slots e opções), `CONJUNTO_ELETIVAS` e `ELETIVA_DISCIPLINA`.
 
 ### 2.2 Tabela nova de pré-requisitos (seguindo o protótipo)
-- [ ] `GRUPO_PREREQUISITO(id PK, id_disciplina FK, ordem)`: cada grupo é uma alternativa (OU) **[N]**.
-- [ ] `GRUPO_PREREQUISITO_ITEM(id_grupo FK, ordem, tipo ∈ {disciplina, creditos_minimos, nivel, texto}, id_disciplina NULL FK, texto NULL)`: os itens do grupo são exigidos juntos (E) **[N]**.
-- [ ] Co-requisitos em tabela própria, deduplicados e simétricos.
-- [ ] `id` do grupo estável, usado na escolha do aluno (corrige §7.6) **[C]**.
+- [x] `GRUPO_PREREQUISITO(id PK, id_disciplina FK, ordem)`: cada grupo é uma alternativa (OU) **[N]**.
+- [x] `GRUPO_PREREQUISITO_ITEM(id_grupo FK, ordem, tipo ∈ {disciplina, creditos_minimos, nivel, texto}, id_disciplina NULL FK, texto NULL)`: os itens do grupo são exigidos juntos (E) **[N]**.
+- [x] Co-requisitos em tabela própria, deduplicados e simétricos.
+- [x] `id` do grupo estável, usado na escolha do aluno (corrige §7.6) **[C]**.
 
 ### 2.3 Carga
-- [ ] Seed a partir de `assets/dados_materias.json` e `assets/periodos_curriculo_atual_cc.json` (211 disciplinas, 49 na grade de CC) **[P]**.
-- [ ] Tratar a qualidade dos dados (§3.3):
-  - [ ] Deduplicar co-requisitos (ex.: `INF1039` lista `INF1403` duas vezes).
-  - [ ] Gravar os 19 itens de texto livre com o `tipo` correspondente, sem descartá-los. Esses itens são só exibidos ao aluno, nunca bloqueiam movimento.
-  - [ ] Registrar os 64 códigos de pré-requisito que não existem no catálogo.
-  - [ ] Manter os nomes como vierem, sem normalizar caixa ou acento.
-  - [ ] Aceitar `creditos = null` (contam como 0).
-- Scrapers `grade_cc.py` e `pre_requisitos.py` (§3.4): fora do escopo por enquanto; a carga usa só os JSONs acima.
-- [ ] Suportar mais de um curso e versões de currículo, carregando a grade mais atual no cadastro (RN-01, RN-02) **[N]**.
+- [x] Seed a partir de `assets/dados_materias.json` e `assets/periodos_curriculo_atual_cc.json` (211 disciplinas, 49 na grade de CC) **[P]**.
+- [x] Tratar a qualidade dos dados (§3.3):
+  - [x] Deduplicar co-requisitos (ex.: `INF1039` lista `INF1403` duas vezes).
+  - [x] Gravar os 19 itens de texto livre com o `tipo` correspondente, sem descartá-los. Esses itens são só exibidos ao aluno, nunca bloqueiam movimento.
+  - [x] Registrar os 64 códigos de pré-requisito que não existem no catálogo.
+  - [x] Manter os nomes como vierem, sem normalizar caixa ou acento.
+  - [x] Aceitar `creditos = null` (contam como 0).
+- [x] Coleta (§3.4) como job offline (`python -m scrapers.grade_curso <curso>` e `python -m scrapers.info_disciplina`), com saída versionada em `dados/` e vigência do currículo registrada (spec 006, ticket 06). A carga lê `dados/`.
+- [x] Suportar mais de um curso e versões de currículo, carregando a grade mais atual no cadastro (RN-01, RN-02) **[N]**.
 
 ## 3. Domínio: objeto de valor `Semestre` (§4.1)
 
@@ -102,7 +109,7 @@ Legenda: **[P]** comportamento herdado a preservar · **[C]** quirk do protótip
 - [ ] **Slots de optativa** (§5.5) **[P]**: `resolver_codigo_efetivo`, `aplicar_escolha` (o card mantém o código do slot e usa nome, requisitos e créditos da opção), escolher, trocar e desfazer.
   - [ ] Limpar a escolha de grupo ao desfazer a optativa (§7.6) **[C]**.
   - [ ] Recusar a escolha se o período passar de 30 créditos ou violar requisitos (§7.8) **[C]**.
-- [ ] **Eletivas** (RF-25, RF-26, RN-15) **[N]**: buscar disciplinas de qualquer curso até completar os créditos do código; contar no máximo 12 créditos de eletiva livre e 16 de eletiva de orientação.
+- [ ] **Eletivas** (RF-25, RF-26, RN-15) **[N]**: buscar disciplinas de qualquer curso até completar os créditos do código; contar no máximo 8 créditos de eletiva livre e 16 de eletiva de orientação (seção 0.1).
 - [ ] **Dependências derivadas** (§5.6) **[P]**, calculadas sob demanda sem cache defasado (§7.10) **[C]**; co-requisitos simétricos e resolvidos para o slot (§7.9) **[C]**.
 - [ ] **Bloqueio de movimento** (`motivo_bloqueio`, §5.7) **[P]**:
   - [ ] Pré-requisito em semestre estritamente anterior; concluído ou sem posição não bloqueia.
